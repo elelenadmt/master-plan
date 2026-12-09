@@ -38,7 +38,20 @@ button,input,textarea{font:inherit;color:inherit}
 .who{display:flex;align-items:center;gap:14px;margin:14px 0}
 .who i{width:52px;height:52px;border-radius:50%;background:var(--cherry);color:#fff;display:grid;place-items:center;font:italic 500 24px "Bodoni Moda",serif;flex:none}
 .who b{display:block;font-size:18px}.who small{color:var(--soft)}
-.sp p{margin:8px 0}.auth .add{width:100%;border-radius:12px}.auth .fl{margin:12px 0}.sp a{color:var(--cherry);font-weight:700}
+.sp p{margin:8px 0}
+.atabs{display:grid;grid-template-columns:1fr 1fr;background:var(--line);border-radius:999px;padding:4px;margin:10px 0 6px}
+.atabs button{min-height:42px;border:0;border-radius:999px;background:none;font-weight:700;color:var(--soft);cursor:pointer;font:inherit;font-weight:700}
+.atabs button.on{background:#fff;color:var(--cherry);box-shadow:0 1px 3px #0002}
+.ac{color:var(--soft)}
+.pwrow{display:flex;gap:6px;align-items:center}.pwrow .add{flex:1}
+.linkb{border:0;background:none;color:var(--cherry);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;min-height:44px;padding:0 6px;display:block;margin:6px auto 0}
+.pwrow .linkb{margin:0;flex:none;text-decoration:none;font-size:14px}
+.amsg{padding:10px 12px;border-radius:10px;font-size:14px;line-height:1.4}
+.amsg.err{background:#fde7ea;color:#9b1c31}.amsg.info{background:#fff4d6;color:#7a5200}.amsg.ok{background:#e3f5ea;color:#1e6b3e}
+.mailbig{width:72px;height:72px;margin:8px auto 4px;border-radius:50%;background:var(--blush);color:var(--cherry);display:grid;place-items:center}.mailbig svg{width:38px;height:38px}
+.sp .ah{text-align:center;font:italic 500 26px/1.15 "Bodoni Moda",serif;color:var(--cherry);margin:6px 0}
+.mailbig+.ah+.ac{text-align:center}
+.steps{margin:12px 0;padding-left:22px;line-height:1.6}.steps li{margin:4px 0}.auth .add{width:100%;border-radius:12px}.auth .fl{margin:12px 0}.sp a{color:var(--cherry);font-weight:700}
 .gear{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 12px;border-radius:999px;border:0;background:var(--blush);color:var(--cherry);font-weight:700;cursor:pointer;box-shadow:0 3px 0 #0003}
 .gear svg{width:22px;height:22px;transition:transform .4s}.gear:hover svg{transform:rotate(60deg)}
 .ov{position:fixed;inset:0;z-index:40;background:#0008;display:grid;place-items:center;padding:16px;animation:fade .2s}
@@ -255,11 +268,11 @@ const SUPABASE_URL='https://trboyaoructxnlywxhdl.supabase.co';
 const SUPABASE_KEY='sb_publishable_tPv2mCtkAvwgeJE7ByxFoQ_79bY16UR';
 // ================================================================================
 const T2={
-fr:{libErr:'Impossible de charger Supabase. Vérifie ta connexion internet puis recharge la page.',eLogin:'Email ou mot de passe incorrect. Si tu viens de créer ton compte, confirme d\'abord ton email.',eConf:'Ton email n\'est pas encore confirmé : clique sur le lien reçu par email (regarde aussi les spams).',eRate:'Trop d\'essais d\'un coup. Attends quelques minutes puis réessaie.',eExists:'Ce compte existe déjà : clique sur « J\'ai déjà un compte ».',eNet:'Impossible de joindre Supabase. Vérifie ta connexion.',eTable:'Ton compte marche, mais la table « plans » est introuvable : lance supabase-setup.sql dans Supabase.',accOff:'Pas encore connectée',accLocal:'En attendant, tout reste sauvegardé sur cet appareil.',accOffP:'Crée ton compte pour retrouver ton Master Plan sur ton téléphone et ton ordinateur.',em:'Email',pw:'Mot de passe (6 caractères min.)',up:'Créer mon compte',inB:'Me connecter',toIn:'J\'ai déjà un compte',toUp:'Je n\'ai pas encore de compte',logout:'Me déconnecter',checkMail:'Compte créé ! Clique sur le lien reçu par email pour le confirmer, puis connecte-toi.',errAuth:'Entre ton email et un mot de passe d\'au moins 6 caractères.',notConf:'Les comptes ne sont pas encore activés sur ce site.'},
-en:{libErr:'Couldn\'t load Supabase. Check your internet connection and reload the page.',eLogin:'Wrong email or password. If you just signed up, confirm your email first.',eConf:'Your email isn\'t confirmed yet: click the link we emailed you (check spam too).',eRate:'Too many attempts at once. Wait a few minutes and try again.',eExists:'This account already exists: tap “I already have an account”.',eNet:'Couldn\'t reach Supabase. Check your connection.',eTable:'Your account works, but the “plans” table is missing: run supabase-setup.sql in Supabase.',accOff:'Not signed in yet',accLocal:'Until then, everything stays saved on this device.',accOffP:'Create your account to find your Master Plan on your phone and your computer.',em:'Email',pw:'Password (6 characters min.)',up:'Create my account',inB:'Sign in',toIn:'I already have an account',toUp:'I don\'t have an account yet',logout:'Sign out',checkMail:'Account created! Click the link we emailed you to confirm it, then sign in.',errAuth:'Enter your email and a password of at least 6 characters.',notConf:'Accounts aren\'t switched on for this site yet.'},
-es:{libErr:'No se pudo cargar Supabase. Revisa tu conexión y recarga la página.',eLogin:'Email o contraseña incorrectos. Si acabas de crear tu cuenta, confirma primero tu email.',eConf:'Tu email aún no está confirmado: haz clic en el enlace que te enviamos (mira también el spam).',eRate:'Demasiados intentos seguidos. Espera unos minutos y vuelve a intentarlo.',eExists:'Esta cuenta ya existe: pulsa «Ya tengo una cuenta».',eNet:'No se pudo conectar con Supabase. Revisa tu conexión.',eTable:'Tu cuenta funciona, pero falta la tabla «plans»: ejecuta supabase-setup.sql en Supabase.',accOff:'Aún sin sesión',accLocal:'Mientras tanto, todo se guarda en este dispositivo.',accOffP:'Crea tu cuenta para encontrar tu Master Plan en tu móvil y tu ordenador.',em:'Email',pw:'Contraseña (mín. 6 caracteres)',up:'Crear mi cuenta',inB:'Iniciar sesión',toIn:'Ya tengo una cuenta',toUp:'Aún no tengo cuenta',logout:'Cerrar sesión',checkMail:'¡Cuenta creada! Haz clic en el enlace que te enviamos por email para confirmarla y luego inicia sesión.',errAuth:'Escribe tu email y una contraseña de al menos 6 caracteres.',notConf:'Las cuentas aún no están activadas en este sitio.'}};
+fr:{tabUp:"Créer un compte",tabIn:"Me connecter",upP:"C'est gratuit : il te faut juste ton email et un mot de passe.",inP:"Content de te revoir ! Entre ton email et ton mot de passe.",show:"Voir",hide:"Cacher",forgot:"Mot de passe oublié ?",chkH:"Vérifie ta boîte mail",chkP:"On vient d'envoyer un lien de confirmation à",chkSteps:["Ouvre l'email intitulé « Confirm Your Signup »", "Clique sur le lien « Confirm your mail »", "Tu reviens ici, déjà connectée"],spam:"Rien reçu au bout de 2 minutes ? Regarde dans les spams ou l'onglet Promotions.",chkDone:"J'ai confirmé, je me connecte",resend:"Renvoyer l'email",chgMail:"Je me suis trompée d'email",sentH:"Email envoyé",sentP:"On a envoyé un lien pour choisir un nouveau mot de passe à",sentSteps:["Ouvre l'email « Reset Your Password »", "Clique sur le lien", "Choisis ton nouveau mot de passe ici"],backIn:"Retour à la connexion",newPwH:"Nouveau mot de passe",newPwP:"Choisis ton nouveau mot de passe (6 caractères minimum).",savePw:"Enregistrer",pwSaved:"Mot de passe enregistré !",resent:"Email renvoyé ! Regarde ta boîte mail.",welcome:"Email confirmé, bienvenue !",eEmail:"Cette adresse email n'a pas l'air valide.",eEmailFirst:"Écris d'abord ton email au-dessus, puis clique sur « Mot de passe oublié ? ».",ePw:"Le mot de passe doit faire au moins 6 caractères.",eLogin:"Email ou mot de passe incorrect. Pas encore de compte ? Clique sur « Créer un compte ».",eExists:"Tu as déjà un compte avec cet email : connecte-toi ici.",eRate:"Un email vient déjà d'être envoyé. Regarde ta boîte mail (et les spams). Tu pourras en redemander un dans quelques minutes.",eNet:"Pas de connexion internet. Vérifie ton wifi et réessaie.",eOther:"Oups, quelque chose n'a pas marché",libErr:'Impossible de charger Supabase. Vérifie ta connexion internet puis recharge la page.',eLogin:'Email ou mot de passe incorrect. Si tu viens de créer ton compte, confirme d\'abord ton email.',eConf:'Ton email n\'est pas encore confirmé : clique sur le lien reçu par email (regarde aussi les spams).',eRate:'Trop d\'essais d\'un coup. Attends quelques minutes puis réessaie.',eExists:'Ce compte existe déjà : clique sur « J\'ai déjà un compte ».',eNet:'Impossible de joindre Supabase. Vérifie ta connexion.',eTable:'Ton compte marche, mais la table « plans » est introuvable : lance supabase-setup.sql dans Supabase.',accOff:'Pas encore connectée',accLocal:'En attendant, tout reste sauvegardé sur cet appareil.',accOffP:'Crée ton compte pour retrouver ton Master Plan sur ton téléphone et ton ordinateur.',em:'Email',pw:'Mot de passe (6 caractères min.)',up:'Créer mon compte',inB:'Me connecter',toIn:'J\'ai déjà un compte',toUp:'Je n\'ai pas encore de compte',logout:'Me déconnecter',checkMail:'Compte créé ! Clique sur le lien reçu par email pour le confirmer, puis connecte-toi.',errAuth:'Entre ton email et un mot de passe d\'au moins 6 caractères.',notConf:'Les comptes ne sont pas encore activés sur ce site.'},
+en:{tabUp:"Create account",tabIn:"Sign in",upP:"It's free: all you need is your email and a password.",inP:"Welcome back! Enter your email and password.",show:"Show",hide:"Hide",forgot:"Forgot your password?",chkH:"Check your inbox",chkP:"We just sent a confirmation link to",chkSteps:["Open the email called “Confirm Your Signup”", "Click the “Confirm your mail” link", "You come back here, already signed in"],spam:"Nothing after 2 minutes? Check your spam or Promotions tab.",chkDone:"I've confirmed, sign me in",resend:"Resend the email",chgMail:"I used the wrong email",sentH:"Email sent",sentP:"We sent a link to choose a new password to",sentSteps:["Open the “Reset Your Password” email", "Click the link", "Choose your new password here"],backIn:"Back to sign in",newPwH:"New password",newPwP:"Choose your new password (6 characters minimum).",savePw:"Save",pwSaved:"Password saved!",resent:"Email sent again! Check your inbox.",welcome:"Email confirmed, welcome!",eEmail:"This email address doesn't look right.",eEmailFirst:"Type your email above first, then tap “Forgot your password?”.",ePw:"Your password needs at least 6 characters.",eLogin:"Wrong email or password. No account yet? Tap “Create account”.",eExists:"You already have an account with this email: sign in here.",eRate:"An email was just sent. Check your inbox (and spam). You can ask for another one in a few minutes.",eNet:"No internet connection. Check your wifi and try again.",eOther:"Oops, something didn't work",libErr:'Couldn\'t load Supabase. Check your internet connection and reload the page.',eLogin:'Wrong email or password. If you just signed up, confirm your email first.',eConf:'Your email isn\'t confirmed yet: click the link we emailed you (check spam too).',eRate:'Too many attempts at once. Wait a few minutes and try again.',eExists:'This account already exists: tap “I already have an account”.',eNet:'Couldn\'t reach Supabase. Check your connection.',eTable:'Your account works, but the “plans” table is missing: run supabase-setup.sql in Supabase.',accOff:'Not signed in yet',accLocal:'Until then, everything stays saved on this device.',accOffP:'Create your account to find your Master Plan on your phone and your computer.',em:'Email',pw:'Password (6 characters min.)',up:'Create my account',inB:'Sign in',toIn:'I already have an account',toUp:'I don\'t have an account yet',logout:'Sign out',checkMail:'Account created! Click the link we emailed you to confirm it, then sign in.',errAuth:'Enter your email and a password of at least 6 characters.',notConf:'Accounts aren\'t switched on for this site yet.'},
+es:{tabUp:"Crear cuenta",tabIn:"Iniciar sesión",upP:"Es gratis: solo necesitas tu email y una contraseña.",inP:"¡Qué bien verte de nuevo! Escribe tu email y tu contraseña.",show:"Ver",hide:"Ocultar",forgot:"¿Olvidaste tu contraseña?",chkH:"Revisa tu correo",chkP:"Acabamos de enviar un enlace de confirmación a",chkSteps:["Abre el email «Confirm Your Signup»", "Haz clic en el enlace «Confirm your mail»", "Vuelves aquí con la sesión ya iniciada"],spam:"¿Nada después de 2 minutos? Mira en spam o en Promociones.",chkDone:"Ya confirmé, iniciar sesión",resend:"Reenviar el email",chgMail:"Me equivoqué de email",sentH:"Email enviado",sentP:"Enviamos un enlace para elegir una nueva contraseña a",sentSteps:["Abre el email «Reset Your Password»", "Haz clic en el enlace", "Elige tu nueva contraseña aquí"],backIn:"Volver a iniciar sesión",newPwH:"Nueva contraseña",newPwP:"Elige tu nueva contraseña (mínimo 6 caracteres).",savePw:"Guardar",pwSaved:"¡Contraseña guardada!",resent:"¡Email reenviado! Revisa tu correo.",welcome:"¡Email confirmado, bienvenida!",eEmail:"Este email no parece válido.",eEmailFirst:"Escribe primero tu email arriba y luego pulsa «¿Olvidaste tu contraseña?».",ePw:"La contraseña debe tener al menos 6 caracteres.",eLogin:"Email o contraseña incorrectos. ¿Aún no tienes cuenta? Pulsa «Crear cuenta».",eExists:"Ya tienes una cuenta con este email: inicia sesión aquí.",eRate:"Acabamos de enviarte un email. Revisa tu correo (y el spam). Podrás pedir otro en unos minutos.",eNet:"Sin conexión a internet. Revisa tu wifi y vuelve a intentarlo.",eOther:"Vaya, algo no ha funcionado",libErr:'No se pudo cargar Supabase. Revisa tu conexión y recarga la página.',eLogin:'Email o contraseña incorrectos. Si acabas de crear tu cuenta, confirma primero tu email.',eConf:'Tu email aún no está confirmado: haz clic en el enlace que te enviamos (mira también el spam).',eRate:'Demasiados intentos seguidos. Espera unos minutos y vuelve a intentarlo.',eExists:'Esta cuenta ya existe: pulsa «Ya tengo una cuenta».',eNet:'No se pudo conectar con Supabase. Revisa tu conexión.',eTable:'Tu cuenta funciona, pero falta la tabla «plans»: ejecuta supabase-setup.sql en Supabase.',accOff:'Aún sin sesión',accLocal:'Mientras tanto, todo se guarda en este dispositivo.',accOffP:'Crea tu cuenta para encontrar tu Master Plan en tu móvil y tu ordenador.',em:'Email',pw:'Contraseña (mín. 6 caracteres)',up:'Crear mi cuenta',inB:'Iniciar sesión',toIn:'Ya tengo una cuenta',toUp:'Aún no tengo cuenta',logout:'Cerrar sesión',checkMail:'¡Cuenta creada! Haz clic en el enlace que te enviamos por email para confirmarla y luego inicia sesión.',errAuth:'Escribe tu email y una contraseña de al menos 6 caracteres.',notConf:'Las cuentas aún no están activadas en este sitio.'}};
 Object.keys(T2).forEach(l=>Object.assign(T[l],T2[l]));
-const C={st:'off',sb:null,user:null,ready:false,last:0,me:null,mode:'up',msg:'',em:'',busy:false};
+const C={st:'off',sb:null,user:null,ready:false,last:0,me:null,mode:'up',msg:'',mt:'err',em:'',busy:false,view:'form',show:false};
 let pt;
 function push(){if(!C.ready)return;clearTimeout(pt);pt=setTimeout(pushNow,1500)}
 async function pushNow(){if(!C.ready||!C.user)return;
@@ -276,25 +289,57 @@ async function cloudInit(){if(!SUPABASE_URL||!SUPABASE_KEY){C.st='off';render();
 if(!window.supabase||!window.supabase.createClient){C.st='off';C.msg=t().libErr;render();return}
 try{C.sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);C.st='wait';render();
 const {data}=await C.sb.auth.getSession();await onUser(data.session?data.session.user:null);
-C.sb.auth.onAuthStateChange((ev,ses)=>{const u=ses?ses.user:null;if((u&&u.id)!==(C.user&&C.user.id))setTimeout(()=>onUser(u),0)})}
+C.sb.auth.onAuthStateChange((ev,ses)=>{const u=ses?ses.user:null;if(ev=='PASSWORD_RECOVERY'){C.view='newpw';C.msg='';accOpen=true;setTimeout(render,0)}
+if(ev=='SIGNED_IN'&&location.hash.includes('access_token')){setTimeout(()=>toast(t().welcome),300);history.replaceState(null,'',location.pathname)}
+if((u&&u.id)!==(C.user&&C.user.id))setTimeout(()=>onUser(u),0)})}
 catch(e){C.st='off';C.msg=String(e.message||e);render()}}
-async function auth(){const x=t(),em=($('#acem')||{}).value||'',pw=($('#acpw')||{}).value||'';C.em=em.trim();
-if(C.busy)return;if(!C.em||pw.length<6){C.msg=x.errAuth;render();return}
+const redir=()=>location.protocol.startsWith('http')?location.href.split('#')[0].split('?')[0]:undefined;
+const em$=()=>{const e=$('#acem');if(e)C.em=e.value.trim();return C.em};
+async function auth(){const x=t(),pw=($('#acpw')||{}).value||'';em$();
+if(C.busy)return;if(!/^\S+@\S+\.\S+$/.test(C.em)){C.msg=x.eEmail;C.mt='err';render();return}
+if(pw.length<6){C.msg=x.ePw;C.mt='err';render();return}
 C.msg='';C.busy=true;render();let r;
-try{r=C.mode=='up'?await C.sb.auth.signUp({email:C.em,password:pw,options:{emailRedirectTo:location.protocol.startsWith('http')?location.href.split('#')[0]:undefined}}):await C.sb.auth.signInWithPassword({email:C.em,password:pw})}
-catch(e){r={error:e}}
+try{r=C.mode=='up'?await C.sb.auth.signUp({email:C.em,password:pw,options:{emailRedirectTo:redir()}}):await C.sb.auth.signInWithPassword({email:C.em,password:pw})}catch(e){r={error:e}}
 C.busy=false;
-if(r.error){C.msg=errText(r.error);render();return}
-if(C.mode=='up'&&!(r.data&&r.data.session)){C.msg=x.checkMail;C.mode='in';render();return}
-if(r.data&&r.data.user&&(!C.user||C.user.id!==r.data.user.id))onUser(r.data.user);else render()}
+if(r.error){const m=String(r.error.message||'');
+ if(/not confirmed/i.test(m)){C.view='check';C.msg='';render();return}
+ if(C.mode=='up'&&/already registered|already exists/i.test(m)){C.mode='in';C.msg=x.eExists;C.mt='info';render();return}
+ C.msg=errText(r.error);C.mt='err';render();return}
+const u=r.data&&r.data.user;
+if(C.mode=='up'&&u&&Array.isArray(u.identities)&&u.identities.length===0){C.mode='in';C.msg=x.eExists;C.mt='info';render();return}
+if(C.mode=='up'&&!(r.data&&r.data.session)){C.view='check';C.msg='';render();return}
+if(u&&(!C.user||C.user.id!==u.id))onUser(u);else render()}
+async function resend(){const x=t();if(C.busy)return;C.busy=true;render();
+try{const {error}=await C.sb.auth.resend({type:'signup',email:C.em,options:{emailRedirectTo:redir()}});C.msg=error?errText(error):x.resent;C.mt=error?'err':'ok'}catch(e){C.msg=errText(e);C.mt='err'}
+C.busy=false;render()}
+async function forgot(){const x=t();em$();if(!/^\S+@\S+\.\S+$/.test(C.em)){C.msg=x.eEmailFirst;C.mt='err';render();return}
+C.busy=true;render();
+try{const {error}=await C.sb.auth.resetPasswordForEmail(C.em,{redirectTo:redir()});C.busy=false;if(error){C.msg=errText(error);C.mt='err'}else{C.view='sent';C.msg=''}}catch(e){C.busy=false;C.msg=errText(e);C.mt='err'}
+render()}
+async function setPw(){const x=t(),pw=($('#acpw')||{}).value||'';if(pw.length<6){C.msg=x.ePw;C.mt='err';render();return}
+C.busy=true;render();
+try{const {error}=await C.sb.auth.updateUser({password:pw});C.busy=false;if(error){C.msg=errText(error);C.mt='err'}else{C.view='form';C.msg='';toast(x.pwSaved)}}catch(e){C.busy=false;C.msg=errText(e);C.mt='err'}
+render()}
 function errText(e){const m=String((e&&e.message)||e||''),x=t();
-if(/invalid login/i.test(m))return x.eLogin;if(/not confirmed/i.test(m))return x.eConf;if(/rate limit|too many/i.test(m))return x.eRate;if(/already registered|already exists/i.test(m))return x.eExists;if(/failed to fetch|network/i.test(m))return x.eNet;return m}
-function accPanel(x){const st=C.st,msg=C.msg?`<p class="k" role="alert">${esc(C.msg)}</p>`:'';
-const body=st=='on'?`<div class="who"><i id="acini">·</i><div><b id="acname"></b><small>${x.accOn}</small></div></div><p>${x.accOnP}</p><p class="k">${x.synced} : ${C.last?new Date(C.last).toLocaleString(S.lang,{dateStyle:'medium',timeStyle:'short'}):'—'}</p>${msg}<div class="row"><button class="btn" data-act="sync">${x.sync}</button><button class="btn ghost" data-act="logout">${x.logout}</button></div>`
-:st=='wait'?`<p>${x.accWait}</p>`
-:st=='out'?`<div class="who"><i>?</i><div><b>${x.accOff}</b><small>${x.accLocal}</small></div></div><p>${x.accOffP}</p>
-<form class="auth" id="authf"><label class="fl"><span>${x.em}</span><input class="add" id="acem" type="email" autocomplete="email" value="${esc(C.em)}"></label><label class="fl"><span>${x.pw}</span><input class="add" id="acpw" type="password" autocomplete="${C.mode=='up'?'new-password':'current-password'}"></label>${msg}<button class="btn" data-act="auth" style="width:100%"${C.busy?' disabled':''}>${C.busy?'…':C.mode=='up'?x.up:x.inB}</button><button type="button" class="btn ghost" data-act="amode" style="width:100%;margin-top:8px">${C.mode=='up'?x.toIn:x.toUp}</button></form>`
-:`<div class="who"><i>?</i><div><b>${x.accOff}</b><small>${x.accLocal}</small></div></div><p>${x.notConf}</p>`;
+if(/invalid login/i.test(m))return C.mode=='in'?x.eLogin:x.eLogin;if(/rate limit|too many|security purposes/i.test(m))return x.eRate;if(/failed to fetch|network|load failed/i.test(m))return x.eNet;if(/password/i.test(m)&&/least|weak|short/i.test(m))return x.ePw;if(/email/i.test(m)&&/invalid/i.test(m))return x.eEmail;return x.eOther+' ('+m+')'}
+const MAIL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>';
+function accPanel(x){const st=C.st,v=C.view||'form',bz=C.busy?' disabled':'';
+const msg=C.msg?`<p class="amsg ${C.mt||'err'}" role="alert">${esc(C.msg)}</p>`:'';
+let body;
+if(st=='on')body=`<div class="who"><i id="acini">·</i><div><b id="acname"></b><small>${x.accOn}</small></div></div><p>${x.accOnP}</p><p class="k">${x.synced} : ${C.last?new Date(C.last).toLocaleString(S.lang,{dateStyle:'medium',timeStyle:'short'}):'—'}</p>${msg}<div class="row"><button class="btn" data-act="sync">${x.sync}</button><button class="btn ghost" data-act="logout">${x.logout}</button></div>`;
+else if(st=='wait')body=`<p>${x.accWait}</p>`;
+else if(st!='out'&&v!='newpw')body=`<div class="who"><i>?</i><div><b>${x.accOff}</b><small>${x.accLocal}</small></div></div><p>${x.notConf}</p>${msg}`;
+else if(v=='check'||v=='sent')body=`<div class="mailbig">${MAIL}</div><h3 class="ah">${v=='check'?x.chkH:x.sentH}</h3><p class="ac">${v=='check'?x.chkP:x.sentP} <b>${esc(C.em)}</b></p>
+<ol class="steps">${(v=='check'?x.chkSteps:x.sentSteps).map(s=>`<li>${s}</li>`).join('')}</ol><p class="k">${x.spam}</p>${msg}
+${v=='check'?`<button class="btn" style="width:100%" data-act="goin">${x.chkDone}</button><button class="btn ghost" style="width:100%;margin-top:8px" data-act="resend"${bz}>${C.busy?'…':x.resend}</button>`:`<button class="btn" style="width:100%" data-act="goin">${x.backIn}</button>`}
+<button class="linkb" data-act="chgmail">${x.chgMail}</button>`;
+else if(v=='newpw')body=`<h3 class="ah">${x.newPwH}</h3><p>${x.newPwP}</p><form class="auth" id="authf" novalidate><label class="fl"><span>${x.pw}</span><div class="pwrow"><input class="add" id="acpw" type="${C.show?'text':'password'}" autocomplete="new-password"><button type="button" class="linkb" data-act="pwshow">${C.show?x.hide:x.show}</button></div></label>${msg}<button class="btn" style="width:100%"${bz}>${C.busy?'…':x.savePw}</button></form>`;
+else body=`<div class="atabs" role="tablist"><button role="tab" aria-selected="${C.mode=='up'}" class="${C.mode=='up'?'on':''}" data-act="amode" data-v="up">${x.tabUp}</button><button role="tab" aria-selected="${C.mode=='in'}" class="${C.mode=='in'?'on':''}" data-act="amode" data-v="in">${x.tabIn}</button></div>
+<p class="ac">${C.mode=='up'?x.upP:x.inP}</p>
+<form class="auth" id="authf" novalidate><label class="fl"><span>${x.em}</span><input class="add" id="acem" type="email" inputmode="email" autocomplete="email" placeholder="prenom@email.com" value="${esc(C.em)}"></label>
+<label class="fl"><span>${x.pw}</span><div class="pwrow"><input class="add" id="acpw" type="${C.show?'text':'password'}" autocomplete="${C.mode=='up'?'new-password':'current-password'}"><button type="button" class="linkb" data-act="pwshow">${C.show?x.hide:x.show}</button></div></label>${msg}
+<button class="btn" style="width:100%"${bz}>${C.busy?'…':C.mode=='up'?x.up:x.inB}</button></form>
+${C.mode=='in'?`<button class="linkb" data-act="forgot">${x.forgot}</button>`:`<p class="k" style="margin-top:12px">${x.accLocal}</p>`}`;
 return `<div class="ov" data-act="close"><div class="sp" role="dialog" aria-modal="true" aria-label="${x.acc}"><header><h2>${x.acc}</h2><button class="btn ghost" data-act="close">${x.close}</button></header>${body}</div></div>`}
 function acName(){const n=$('#acname');if(!n)return;const nm=(C.me&&C.me.name)||'';n.textContent=nm||t().accOn;const i=$('#acini');if(i)i.textContent=(nm.trim()[0]||'·').toUpperCase()}
 const low3=x=>S.audit.map((v,i)=>[v,i]).sort((a,b)=>a[0]-b[0]).slice(0,3).map(p=>x.areas[p[1]]);
@@ -386,7 +431,7 @@ function spin(b){const inp=$('#era');b.disabled=true;let k=0;const iv=setInterva
 
 let setOpen=false,accOpen=false;
 document.addEventListener('keydown',e=>{if(e.key=='Escape'&&(setOpen||accOpen)){setOpen=accOpen=false;render()}});
-document.addEventListener('submit',e=>{if(e.target.id=='authf'){e.preventDefault();auth()}});
+document.addEventListener('submit',e=>{if(e.target.id=='authf'){e.preventDefault();C.view=='newpw'?setPw():auth()}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;if(b.classList.contains('ov')&&e.target!==b)return;const a=b.dataset.act,i=+b.dataset.i,j=+b.dataset.j;
 if(a=='tab'){S.tab=i;save();render(true);const bd=$('.binder');if(bd.getBoundingClientRect().top<0)bd.scrollIntoView({behavior:'smooth'})}
 else if(a=='lang'){S.lang=b.dataset.v;save();render()}
@@ -394,9 +439,13 @@ else if(a=='set'){setOpen=true;render();const f=$('.sp .on');if(f)f.focus()}
 else if(a=='close'){setOpen=accOpen=false;render()}
 else if(a=='acc'){accOpen=true;render();acName()}
 else if(a=='sync'){pushNow()}
-else if(a=='auth'){auth()}
-else if(a=='amode'){C.em=($('#acem')||{}).value||C.em;C.mode=C.mode=='up'?'in':'up';C.msg='';render()}
-else if(a=='logout'){C.sb.auth.signOut()}
+else if(a=='amode'){em$();C.mode=b.dataset.v||(C.mode=='up'?'in':'up');C.msg='';render()}
+else if(a=='pwshow'){const p=$('#acpw'),keep=p?p.value:'';em$();C.show=!C.show;render();const q=$('#acpw');if(q){q.value=keep;q.focus()}}
+else if(a=='resend')resend();
+else if(a=='forgot')forgot();
+else if(a=='goin'){C.view='form';C.mode='in';C.msg='';render();const q=$('#acpw');if(q)q.focus()}
+else if(a=='chgmail'){C.view='form';C.mode='up';C.msg='';render();const q=$('#acem');if(q){q.focus();q.select()}}
+else if(a=='logout'){C.view='form';C.mode='in';C.msg='';C.sb.auth.signOut()}
 else if(a=='theme'){S.theme=b.dataset.v;save();render();const f=$('.th.on');if(f)f.focus()}
 else if(a=='word'){S.word=b.dataset.v;save();render()}
 else if(a=='spin')spin(b);
