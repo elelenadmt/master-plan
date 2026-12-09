@@ -234,8 +234,8 @@ const toast=m=>{toastEl.textContent=m;toastEl.classList.add('show');clearTimeout
 let warned=false;
 const save=()=>{S.at=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){if(!warned){warned=true;toast(t().big)}}push()};
 // ===== SUPABASE CONFIG: paste your Project URL and anon/publishable key here =====
-const SUPABASE_URL='';
-const SUPABASE_KEY='';
+const SUPABASE_URL='https://trboyaoructxnlywxhdl.supabase.co';
+const SUPABASE_KEY='sb_publishable_tPv2mCtkAvwgeJE7ByxFoQ_79bY16UR';
 // ================================================================================
 const T2={
 fr:{accOff:'Pas encore connectée',accLocal:'En attendant, tout reste sauvegardé sur cet appareil.',accOffP:'Crée ton compte pour retrouver ton Master Plan sur ton téléphone et ton ordinateur.',em:'Email',pw:'Mot de passe (6 caractères min.)',up:'Créer mon compte',inB:'Me connecter',toIn:'J\'ai déjà un compte',toUp:'Je n\'ai pas encore de compte',logout:'Me déconnecter',checkMail:'Compte créé ! Clique sur le lien reçu par email pour le confirmer, puis connecte-toi.',errAuth:'Entre ton email et un mot de passe d\'au moins 6 caractères.',notConf:'Les comptes ne sont pas encore activés sur ce site.'},
