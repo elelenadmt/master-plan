@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Master Plan 2027</title>
-<meta name="claude:search" content="An interactive planner shaped like a cherry ring binder for designing the year 2027: name your era, rate a life audit wheel, plan four quarters, build a vision board of photo, phrase and sticker pins shown as a Pinterest-style grid or a draggable scrapbook collage, set daily standards, sketch an ideal week and sign a contract with yourself. Coloured index tabs flip between the pages. A settings panel switches between French, English and Spanish and between colour themes such as cherry, ballet pink, noir, matcha, ocean and mocha. Visitors can create an account with email and password to sync their plan across devices. Similar to a vision board, goal-setting binder or new year planner.">
+<meta name="claude:search" content="An interactive planner shaped like a cherry ring binder for designing the year 2027: name your era, rate a life audit wheel, plan four quarters, build customisable vision boards (rename, recolour, new boards, editable pins) of photo, phrase and sticker pins shown as a Pinterest-style grid or a draggable scrapbook collage, set daily standards, sketch an ideal week and sign a contract with yourself. Coloured index tabs flip between the pages. A settings panel switches between French, English and Spanish and between colour themes such as cherry, ballet pink, noir, matcha, ocean and mocha. Visitors can create an account with email and password to sync their plan across devices. Similar to a vision board, goal-setting binder or new year planner.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,500&family=Caveat:wght@500;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,500&family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@1,500;1,600;1,700&family=Courier+Prime&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: girly, confident, a little dramatic, a planner you actually want to open
 IDEA: a real cherry ring binder with coloured index tabs and paper pages you fill in by hand
@@ -23,6 +23,10 @@ h2{font-size:clamp(32px,5vw,48px);color:var(--cherry)}
 h3{font:700 17px/1.3 "DM Sans",sans-serif;margin:0 0 10px}
 button,input,textarea{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+:root,[data-font=elegant]{--hf:"Cormorant Garamond",Georgia,serif;--hst:italic;--hw:500;--hwb:700;--hs:1.02}
+[data-font=modern]{--hf:"DM Sans",system-ui,sans-serif;--hst:normal;--hw:500;--hwb:700;--hs:.74}
+[data-font=type]{--hf:"Courier Prime","Courier New",monospace;--hst:normal;--hw:400;--hwb:700;--hs:.72}
+[data-font=hand]{--hf:Caveat,cursive;--hst:normal;--hw:500;--hwb:700;--hs:1}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
@@ -62,6 +66,11 @@ button,input,textarea{font:inherit;color:inherit}
 .lg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .lg button{min-height:48px;border-radius:12px;border:2px solid var(--line);background:#fff;font-weight:700;cursor:pointer}
 .lg button.on{border-color:var(--cherry);background:var(--cherry);color:#fff}
+.fng{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fo{border:2px solid var(--line);background:#fff;border-radius:14px;padding:12px;cursor:pointer;text-align:left;color:var(--ink)}
+.fo span{display:block;font:var(--hst) var(--hw) calc(28px*var(--hs))/1.2 var(--hf);color:var(--cherry);margin-bottom:4px}
+.fo small{font-weight:700;font-size:13px;color:var(--soft)}
+.fo.on{border-color:var(--cherry);box-shadow:0 0 0 2px var(--cherry)}
 .thg{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
 .th{border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px;cursor:pointer;text-align:left;font-weight:700}
 .th.on{border-color:var(--cherry);box-shadow:0 0 0 2px var(--cherry)}
@@ -96,7 +105,7 @@ button,input,textarea{font:inherit;color:inherit}
 @media(min-width:1000px){.grid.qg{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.qg .card{padding:0 14px 12px}.qg .qc header{margin:0 -14px 4px;padding:10px 14px;flex-direction:column}.qg .qc .ln{font-size:22px}}
 .k{font-size:14px;color:var(--soft);margin:0 0 6px;font-weight:500}
 .lead{color:var(--soft);max-width:60ch;margin:10px 0 24px}
-.ln{display:block;width:100%;border:0;border-bottom:2px dashed var(--line);background:transparent;font:500 28px/1.2 Caveat,cursive;color:var(--cherry);padding:4px 0;min-height:44px;border-radius:0}
+.ln{display:block;width:100%;border:0;border-bottom:2px dashed var(--line);background:transparent;font:var(--hst) var(--hw) calc(28px*var(--hs))/1.2 var(--hf);color:var(--cherry);padding:4px 0;min-height:44px;border-radius:0}
 .ln::placeholder{color:var(--ph)}
 .fl{display:block;margin:18px 0}.fl>span{font-size:14px;color:var(--soft);font-weight:500}
 .row{display:flex;gap:10px;align-items:end;flex-wrap:wrap}.row .ln{flex:1 1 200px}
@@ -106,7 +115,7 @@ button,input,textarea{font:inherit;color:inherit}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .chip{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--blush);background:#fff;cursor:pointer;font-weight:500}
 .chip.on{background:var(--cherry);border-color:var(--cherry);color:#fff}
-.stk{display:inline-block;background:var(--blush);color:var(--cherry);font:700 28px Caveat,cursive;padding:2px 16px;transform:rotate(-5deg);box-shadow:0 4px 0 var(--sh);border-radius:4px;margin-left:14px;vertical-align:middle}
+.stk{display:inline-block;background:var(--blush);color:var(--cherry);font:var(--hst) var(--hwb) calc(28px*var(--hs)) var(--hf);padding:2px 16px;transform:rotate(-5deg);box-shadow:0 4px 0 var(--sh);border-radius:4px;margin-left:14px;vertical-align:middle}
 .mt{font-size:clamp(54px,10vw,104px);color:var(--cherry)}
 .yr{font:500 clamp(22px,3vw,30px) "Bodoni Moda",serif;margin:6px 0 18px}
 .pn{display:flex;justify-content:space-between;flex-wrap:wrap;margin-top:36px;gap:10px}
@@ -117,9 +126,9 @@ button,input,textarea{font:inherit;color:inherit}
 #radar{width:100%;aspect-ratio:55/38;display:block}
 #radar text{font:700 17px "DM Sans",sans-serif;fill:var(--ink)}
 .sli{display:grid;grid-template-columns:minmax(0,1fr) minmax(90px,140px) 28px;align-items:center;gap:10px;min-height:44px}
-.sli output{font:700 26px Caveat,cursive;color:var(--cherry);text-align:right}
+.sli output{font:var(--hst) var(--hwb) calc(26px*var(--hs)) var(--hf);color:var(--cherry);text-align:right}
 input[type=range]{accent-color:var(--cherry);width:100%;height:32px}
-.t3{display:inline-block;background:var(--blush);color:var(--cherry);font:700 26px Caveat,cursive;padding:2px 14px;border-radius:4px;box-shadow:0 3px 0 var(--sh)}
+.t3{display:inline-block;background:var(--blush);color:var(--cherry);font:var(--hst) var(--hwb) calc(26px*var(--hs)) var(--hf);padding:2px 14px;border-radius:4px;box-shadow:0 3px 0 var(--sh)}
 .t3:nth-child(2){transform:rotate(2deg)}.t3:nth-child(1){transform:rotate(-3deg)}
 @media(max-width:760px){.audit{grid-template-columns:minmax(0,1fr)}}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:18px}
@@ -135,7 +144,7 @@ input[type=range]{accent-color:var(--cherry);width:100%;height:32px}
 .bc:hover .cov,.bc:focus-visible .cov{transform:translateY(-3px)}
 .cov img{width:100%;height:100%;object-fit:cover;display:block;min-height:0}
 .cov img:first-child{grid-row:1/3}.cov img:only-child{grid-column:1/3}.cov img:nth-child(2):last-child{grid-row:1/3}
-.cov em{grid-column:1/3;grid-row:1/3;display:grid;place-items:center;padding:14px;text-align:center;font:700 26px/1.1 Caveat,cursive;color:var(--cherry);overflow:hidden}
+.cov em{grid-column:1/3;grid-row:1/3;display:grid;place-items:center;padding:14px;text-align:center;font:var(--hst) var(--hwb) calc(26px*var(--hs))/1.1 var(--hf);color:var(--cherry);overflow:hidden}
 .bc b{display:block;font-size:17px}.bc small{color:var(--soft);font-size:14px}
 .back{border:0;background:none;color:var(--soft);font-weight:700;min-height:44px;cursor:pointer;padding:0;font-size:15px}
 .bh{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
@@ -146,6 +155,36 @@ input[type=range]{accent-color:var(--cherry);width:100%;height:32px}
 .tile.on{border-color:var(--cherry);background:var(--blush)}
 .tile small{color:var(--soft);font-size:13px;line-height:1.3}
 @media(max-width:600px){.tile small{display:none}.tile{min-height:80px}}
+.nb .cov{background:transparent;border:2px dashed var(--line);box-shadow:none}.nb .cov em{color:var(--soft);font-size:40px}
+.bh .btn.on{background:var(--cherry);color:#fff}
+.sw{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.swb{width:36px;height:36px;border-radius:50%;border:2px solid #fff;background:var(--s);box-shadow:0 0 0 1px var(--line);cursor:pointer}
+.swb.on{box-shadow:0 0 0 3px var(--cherry)}
+.bgs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0}
+.bgb{min-height:64px;border-radius:10px;border:2px solid var(--line);cursor:pointer;display:flex;align-items:flex-end;padding:6px;font:inherit}
+.bgb span{background:#fffd;border-radius:6px;padding:1px 6px;font-size:12px;font-weight:700;color:var(--ink)}
+.bgb.on{border-color:var(--cherry)}
+:is(.col,.bgb).bg-dots{background:var(--p2) radial-gradient(var(--line) 1px,transparent 1.6px) 0 0/18px 18px}
+:is(.col,.bgb).bg-grid{background:var(--p2) linear-gradient(var(--line) 1px,transparent 1px) 0 0/22px 22px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/22px 22px}
+:is(.col,.bgb).bg-grid{background-color:var(--p2)}
+:is(.col,.bgb).bg-plain{background:var(--p2)}
+:is(.col,.bgb).bg-linen{background:var(--p2) repeating-linear-gradient(45deg,transparent 0 6px,#0000000a 6px 7px)}
+.dz{color:#b3263e}
+.cust .fl .add{display:block;width:100%;margin-top:6px}
+.pin .x.ed{right:50px}.ci .x.ed{right:24px}
+.x.ed svg{width:16px;height:16px}
+.st-serif p,.ci.st-serif{font:italic 500 26px/1.15 "Bodoni Moda",serif!important}
+.st-type p,.ci.st-type{font:400 19px/1.3 "Courier Prime","Courier New",monospace!important}
+.st-bold p,.ci.st-bold{font:800 20px/1.15 "DM Sans",sans-serif!important;text-transform:uppercase;letter-spacing:.02em}
+.mini.st-serif{font:italic 500 18px "Bodoni Moda",serif}.mini.st-type{font:400 15px "Courier Prime",monospace}.mini.st-bold{font:800 14px "DM Sans",sans-serif;text-transform:uppercase}
+.mini.on{background:var(--cherry);color:#fff;border-style:solid}
+.pst{display:flex;flex-wrap:wrap;gap:8px}
+.pvimg{display:block;max-width:100%;max-height:220px;margin:6px auto 4px;border-radius:12px}
+.pvn{margin:6px 0 4px;max-width:320px}
+.avrow{display:flex;align-items:center;gap:14px;margin:6px 0 14px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.av{width:72px;height:72px;border-radius:50%;overflow:hidden;flex:none;cursor:pointer;background:var(--cherry);color:#fff;display:grid;place-items:center;font:italic 500 30px "Bodoni Moda",serif;box-shadow:0 0 0 3px var(--blush)}
+.av img,.acc img{width:100%;height:100%;object-fit:cover;display:block}
+.acc.hasav{overflow:visible;padding:0}.acc.hasav img{border-radius:50%}
 .vtool{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center}
 .boards{margin:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%}
 .boards .chip{flex:none}.chip small{opacity:.65;margin-left:4px}
@@ -156,14 +195,14 @@ input[type=range]{accent-color:var(--cherry);width:100%;height:32px}
 .vadd select{min-height:44px;border-radius:999px;border:1px solid var(--line);background:#fff;padding:0 14px;font-size:16px;max-width:100%}
 .vadd .add{flex:1 1 180px}.vadd label.btn{display:inline-flex;align-items:center}
 .stks{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
-.mini{min-height:38px;padding:0 12px;border:1px dashed var(--rose);background:#fff;border-radius:999px;font:700 21px Caveat,cursive;color:var(--cherry);cursor:pointer}
+.mini{min-height:38px;padding:0 12px;border:1px dashed var(--rose);background:#fff;border-radius:999px;font:var(--hst) var(--hwb) calc(21px*var(--hs)) var(--hf);color:var(--cherry);cursor:pointer}
 .mas{columns:3 140px;column-gap:12px}@media(max-width:600px){.pin p{padding:22px 10px 16px}.pin.n p{font-size:25px}.pin.s p{font-size:21px}}
 .pin{break-inside:avoid;margin:0 0 14px;position:relative;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--line);transition:transform .2s}
 .pin:hover{transform:translateY(-2px)}
 .pin img{display:block;width:100%;height:auto}
 .pin figcaption{font-size:13px;color:var(--soft);padding:6px 12px 10px;background:#fff}
 .pin p{margin:0;padding:28px 16px 20px;text-align:center}
-.pin.n{background:var(--n)}.pin.n p{font:700 30px/1.1 Caveat,cursive;color:var(--cherry)}.pin.d p{color:#fff}
+.pin.n{background:var(--n)}.pin.n p{font:var(--hst) var(--hwb) calc(30px*var(--hs))/1.1 var(--hf);color:var(--cherry)}.pin.d p{color:#fff}
 .pin.s{background:var(--cherry)}.pin.s p{font:italic 500 26px/1.1 "Bodoni Moda",serif;color:var(--blush)}
 .pin .x{position:absolute;top:8px;right:8px;width:36px;height:36px;background:#fffd;color:var(--cherry);opacity:0;transition:opacity .2s}
 .pin:hover .x,.pin:focus-within .x{opacity:1}@media(hover:none){.pin .x{opacity:1}}
@@ -173,11 +212,11 @@ input[type=range]{accent-color:var(--cherry);width:100%;height:32px}
 .ci.i{background:#fff;padding:8px 8px 28px;box-shadow:0 6px 14px #0003}
 .ci.i img{display:block;width:100%;pointer-events:none}
 .ci.i::before{content:"";position:absolute;top:-11px;left:50%;width:74px;height:22px;margin-left:-37px;background:var(--blush);opacity:.85;transform:rotate(-4deg)}
-.ci.n{background:var(--n);padding:16px 14px;font:700 26px/1.1 Caveat,cursive;color:var(--cherry);box-shadow:0 4px 10px #0002}.ci.d{color:#fff}
+.ci.n{background:var(--n);padding:16px 14px;font:var(--hst) var(--hwb) calc(26px*var(--hs))/1.1 var(--hf);color:var(--cherry);box-shadow:0 4px 10px #0002}.ci.d{color:#fff}
 .ci.s{width:auto;max-width:80%;background:var(--cherry);color:var(--blush);font:italic 500 22px "Bodoni Moda",serif;padding:6px 16px;border-radius:999px;box-shadow:0 4px 10px #0003}
 .ci .x{position:absolute;top:-14px;right:-14px;width:32px;height:32px;background:var(--cherry);color:#fff;font-size:15px;box-shadow:0 2px 4px #0003}
 .list{list-style:none;margin:0;padding:0}
-.list li{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);min-height:46px;font:500 25px/1.15 Caveat,cursive;color:var(--cherry)}
+.list li{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);min-height:46px;font:var(--hst) var(--hw) calc(25px*var(--hs))/1.15 var(--hf);color:var(--cherry)}
 .x{margin-left:auto;flex:none;width:40px;height:40px;border:0;background:none;color:var(--soft);font-size:20px;cursor:pointer;border-radius:50%}
 .pol .x{position:absolute;top:-12px;right:-12px;background:var(--cherry);color:#fff;width:32px;height:32px;font-size:16px}
 .addrow{display:flex;gap:8px;margin-top:12px}
@@ -193,7 +232,7 @@ input[type=range]{accent-color:var(--cherry);width:100%;height:32px}
 .wd header{display:flex;align-items:baseline;justify-content:space-between;gap:6px;padding:10px 14px;background:var(--c)}
 .wd header b{font:italic 500 24px/1.1 "Bodoni Moda",serif;color:var(--cherry)}
 .wd header span{font-size:13px;font-weight:700;color:var(--ink);opacity:.6}
-.wd textarea{flex:1;display:block;width:100%;min-height:180px;border:0;resize:none;padding:4px 14px 10px;background:repeating-linear-gradient(transparent 0 35px,var(--line) 35px 36px) 0 4px;font:500 23px/36px Caveat,cursive;color:var(--cherry)}
+.wd textarea{flex:1;display:block;width:100%;min-height:180px;border:0;resize:none;padding:4px 14px 10px;background:repeating-linear-gradient(transparent 0 35px,var(--line) 35px 36px) 0 4px;font:var(--hst) var(--hw) calc(23px*var(--hs))/36px var(--hf);color:var(--cherry)}
 .wd textarea::placeholder{color:var(--ph)}
 .wd.note{background:var(--cherry)}.wd.note header{background:transparent}.wd.note header b,.wd.note header span{color:var(--blush);opacity:1}
 .wd.note textarea{background:repeating-linear-gradient(transparent 0 35px,#ffffff26 35px 36px) 0 4px;color:#fff}.wd.note textarea::placeholder{color:#ffffff80}
@@ -203,7 +242,7 @@ input[type=range]{accent-color:var(--cherry);width:100%;height:32px}
 .dpills button.f{box-shadow:inset 0 -3px 0 var(--rose)}
 @media(max-width:900px){.wkg{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.dpills{display:flex}.wkg{grid-template-columns:minmax(0,1fr)}.wd{display:none}.wd.act,.wd.note{display:flex}.wd.act textarea{min-height:260px}.wd.note textarea{min-height:110px}}
-.letter{font:500 clamp(24px,3vw,29px)/40px Caveat,cursive;background:repeating-linear-gradient(transparent 0 39px,var(--line) 39px 40px);margin-top:18px}
+.letter{font:var(--hst) var(--hw) calc(clamp(24px,3vw,29px)*var(--hs))/40px var(--hf);background:repeating-linear-gradient(transparent 0 39px,var(--line) 39px 40px);margin-top:18px}
 .letter p{margin:0}
 .letter u{text-decoration:none;color:var(--cherry);font-weight:700}
 #sig{width:100%;max-width:520px;height:170px;border:2px dashed var(--blush);border-radius:10px;touch-action:none;background:#fff;display:block;cursor:crosshair}
@@ -221,21 +260,21 @@ input[type=range]{accent-color:var(--cherry);width:100%;height:32px}
 <script>
 {
 const T={
-fr:{acc:'Mon compte',accOn:'Connectée',accOnP:'Ton Master Plan est sauvegardé dans ton compte et se synchronise sur ton téléphone et ton ordinateur.',accOff:'Pas encore connectée',accOffP:'Ton compte Master Plan, c\'est ton compte Claude. Connecte-toi (ou crée un compte gratuit) sur claude.ai, puis rouvre ce lien : ton plan sera sauvegardé et synchronisé sur tous tes appareils.',accLocal:'En attendant, tout reste sauvegardé sur cet appareil.',accWait:'Connexion à ton compte…',sync:'Synchroniser maintenant',synced:'Dernière synchro',noPh:'Tes photos restent sur cet appareil : elles sont trop lourdes pour ton compte.',signup:'Aller sur claude.ai',set:'Réglages',lng:'Langue',thm:'Thème',close:'Fermer',thn:['Cerise','Ballerine','Noir','Matcha','Océan','Moka'],tabs:['Couverture','Audit','Trimestres','Vision','Standards','Semaine','Contrat'],coverK:'Le classeur de',title:'Master Plan',yr:'2027 – ∞',name:'Mon prénom',namePh:'Écris ton prénom',era:'Le nom de mon ère',eraPh:'The Discipline Era…',spin:'Inspire-moi',word:'Mon mot de l\'année',wordPh:'ou ton propre mot',words:['Discipline','Confiance','Liberté','Audace','Paix','Construire','Abondance','Focus'],sticker:'Locked in.',coverNote:'Remplis chaque onglet à ton rythme. Tout est sauvegardé dans ce navigateur.',
+fr:{newBoard:"Nouveau tableau",newBoardS:"crée ton propre tableau",custom:"Personnaliser",bnL:"Nom du tableau",bcol:"Couleur du tableau",bbg:"Fond du collage",bgs:["Points", "Quadrillé", "Uni", "Lin"],delB:"Supprimer ce tableau",delB2:"Sûre ? Clique encore pour supprimer le tableau et ses pins",editPin:"Modifier le pin",ptext:"Texte",pcol:"Couleur",pst:"Style du texte",psts:["Écriture", "Chic", "Machine", "Gras"],pmove:"Tableau",pcover:"Mettre en couverture du tableau",pcoverOn:"Couverture du tableau ✓",pdel:"Supprimer ce pin",done:"Terminé",myStk:"Écris ton propre sticker",create:"Créer",pp:"Photo de profil",ppAdd:"Ajouter une photo",ppChg:"Changer",ppDel:"Retirer",edit:"Modifier",fnt:'Écriture',fnn:['Élégante','Moderne','Machine à écrire','Manuscrite'],fns:'Rêve en grand',acc:'Mon compte',accOn:'Connectée',accOnP:'Ton Master Plan est sauvegardé dans ton compte et se synchronise sur ton téléphone et ton ordinateur.',accOff:'Pas encore connectée',accOffP:'Ton compte Master Plan, c\'est ton compte Claude. Connecte-toi (ou crée un compte gratuit) sur claude.ai, puis rouvre ce lien : ton plan sera sauvegardé et synchronisé sur tous tes appareils.',accLocal:'En attendant, tout reste sauvegardé sur cet appareil.',accWait:'Connexion à ton compte…',sync:'Synchroniser maintenant',synced:'Dernière synchro',noPh:'Tes photos restent sur cet appareil : elles sont trop lourdes pour ton compte.',signup:'Aller sur claude.ai',set:'Réglages',lng:'Langue',thm:'Thème',close:'Fermer',thn:['Cerise','Ballerine','Noir','Matcha','Océan','Moka'],tabs:['Couverture','Audit','Trimestres','Vision','Standards','Semaine','Contrat'],coverK:'Le classeur de',title:'Master Plan',yr:'2027 – ∞',name:'Mon prénom',namePh:'Écris ton prénom',era:'Le nom de mon ère',eraPh:'The Discipline Era…',spin:'Inspire-moi',word:'Mon mot de l\'année',wordPh:'ou ton propre mot',words:['Discipline','Confiance','Liberté','Audace','Paix','Construire','Abondance','Focus'],sticker:'Locked in.',coverNote:'Remplis chaque onglet à ton rythme. Tout est sauvegardé dans ce navigateur.',
 auditH:'Life audit',auditP:'Note chaque domaine de 1 à 10. Sois honnête : c\'est ton point de départ, pas une note de contrôle.',areas:['Apparence','Santé & sport','Études & carrière','Finances','Relations','Mindset','Lifestyle','Fun'],top3:'Les 3 domaines à transformer en priorité',
 qH:'Une année, quatre saisons',qP:'Arrête de vouloir tout changer en janvier. Chaque trimestre a un seul focus et trois priorités.',qs:[['Janv – Mars','Reset & routines'],['Avr – Juin','Upgrade style & lifestyle'],['Juil – Sept','Carrière, argent & expériences'],['Oct – Déc','Devenir elle']],focus:'Focus',prio:'Priorité',
 myBoards:"Mes tableaux",seeAll:"Voir tous mes pins",pinsN:"pins",addWhat:"Ajouter à ce tableau",tPhoto:"Photo",tPhotoS:"depuis ta galerie",tText:"Phrase",tTextS:"un objectif, une citation",tStk:"Sticker",tStkS:"une petite étiquette",bEmpty:"Ce tableau est encore vide. Commence par une photo ou une phrase juste au-dessus.",colHint:"Fais glisser les éléments pour composer ton collage.",added:"Ajouté !",vH:'Vision board',vP:'Choisis un tableau, puis remplis-le de photos, de phrases et de stickers. Comme sur Pinterest, un tableau par domaine de ta vie.',vs:['Style & beauté','Corps & bien-être','Carrière & revenus','Relations & vie sociale','Maison & lifestyle'],addPh:'Ajoute une idée',add:'Ajouter',photo:'+ Photo',empty:'Rien pour l\'instant.',all:'Tout',pins:'Grille',collage:'Collage',vEmpty:'Ton tableau est vide. Ajoute une photo, une phrase ou un sticker.',stk:['rêve en grand','c\'est mon année','2027','soft life','locked in','oui à moi','main character'],
 sH:'Mes nouveaux standards',sP:'Ce que la nouvelle toi fait sans négocier. Coche tes non-négociables chaque jour.',ss:['Non-négociables du jour','Routine de la semaine','Reset du mois','Point finances','Heures de deep work'],today:'aujourd\'hui',
 wNote:"Ma semaine en un mot",wNoteP:"Le mood, la règle, l'intention…",wH:'Ma semaine idéale',wP:'À quoi ressemble vraiment ta semaine parfaite ? Pense à tes vrais cours et à tes vrais trajets.',days:['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'],dayPh:'Cours, sport, écriture, sorties…',
 cH:'Contrat avec moi-même',c1:'Moi, {n}, j\'entre dans {e}.',c2:'Mon mot pour 2027 : {w}.',c3:'Je transforme en priorité : {t}.',c4:'Chaque jour, sans négocier : {d}.',c5:'Je tiens mes promesses, même les petites.',nameless:'celle que je deviens',eraless:'ma nouvelle ère',none:'à définir',sign:'Signe ici avec ton doigt ou ta souris',clear:'Effacer',copy:'Copier mon plan',copied:'Copié !',copyFail:'Sélectionne le texte ci-dessous pour le copier.',plan:'MON MASTER PLAN 2027',big:'Photo trop lourde pour être sauvegardée : elle restera jusqu\'à la fermeture de la page.',foot:'Tes réponses restent uniquement dans ce navigateur.'},
-en:{acc:'My account',accOn:'Signed in',accOnP:'Your Master Plan is saved to your account and syncs between your phone and your computer.',accOff:'Not signed in yet',accOffP:'Your Master Plan account is your Claude account. Sign in (or create a free account) on claude.ai, then open this link again: your plan will be saved and synced across all your devices.',accLocal:'Until then, everything stays saved on this device.',accWait:'Connecting to your account…',sync:'Sync now',synced:'Last synced',noPh:'Your photos stay on this device: they are too heavy for your account.',signup:'Go to claude.ai',set:'Settings',lng:'Language',thm:'Theme',close:'Close',thn:['Cherry','Ballet','Noir','Matcha','Ocean','Mocha'],tabs:['Cover','Audit','Quarters','Vision','Standards','Week','Contract'],coverK:'The binder of',title:'Master Plan',yr:'2027 – ∞',name:'My first name',namePh:'Write your name',era:'The name of my era',eraPh:'The Discipline Era…',spin:'Inspire me',word:'My word of the year',wordPh:'or your own word',words:['Discipline','Confidence','Freedom','Courage','Peace','Build','Abundance','Focus'],sticker:'Locked in.',coverNote:'Fill in each tab at your own pace. Everything is saved in this browser.',
+en:{newBoard:"New board",newBoardS:"make your own board",custom:"Customize",bnL:"Board name",bcol:"Board colour",bbg:"Collage background",bgs:["Dots", "Grid", "Plain", "Linen"],delB:"Delete this board",delB2:"Sure? Click again to delete the board and its pins",editPin:"Edit pin",ptext:"Text",pcol:"Colour",pst:"Text style",psts:["Writing", "Chic", "Typewriter", "Bold"],pmove:"Board",pcover:"Use as board cover",pcoverOn:"Board cover ✓",pdel:"Delete this pin",done:"Done",myStk:"Write your own sticker",create:"Create",pp:"Profile photo",ppAdd:"Add a photo",ppChg:"Change",ppDel:"Remove",edit:"Edit",fnt:'Writing',fnn:['Elegant','Modern','Typewriter','Handwritten'],fns:'Dream big',acc:'My account',accOn:'Signed in',accOnP:'Your Master Plan is saved to your account and syncs between your phone and your computer.',accOff:'Not signed in yet',accOffP:'Your Master Plan account is your Claude account. Sign in (or create a free account) on claude.ai, then open this link again: your plan will be saved and synced across all your devices.',accLocal:'Until then, everything stays saved on this device.',accWait:'Connecting to your account…',sync:'Sync now',synced:'Last synced',noPh:'Your photos stay on this device: they are too heavy for your account.',signup:'Go to claude.ai',set:'Settings',lng:'Language',thm:'Theme',close:'Close',thn:['Cherry','Ballet','Noir','Matcha','Ocean','Mocha'],tabs:['Cover','Audit','Quarters','Vision','Standards','Week','Contract'],coverK:'The binder of',title:'Master Plan',yr:'2027 – ∞',name:'My first name',namePh:'Write your name',era:'The name of my era',eraPh:'The Discipline Era…',spin:'Inspire me',word:'My word of the year',wordPh:'or your own word',words:['Discipline','Confidence','Freedom','Courage','Peace','Build','Abundance','Focus'],sticker:'Locked in.',coverNote:'Fill in each tab at your own pace. Everything is saved in this browser.',
 auditH:'Life audit',auditP:'Rate each area from 1 to 10. Be honest: it\'s your starting point, not a grade.',areas:['Appearance','Health & fitness','Studies & career','Finances','Relationships','Mindset','Lifestyle','Fun'],top3:'The 3 areas that need the biggest transformation',
 qH:'One year, four seasons',qP:'Stop trying to change everything in January. Each quarter gets one focus and three priorities.',qs:[['Jan – Mar','Reset & routines'],['Apr – Jun','Style & lifestyle upgrade'],['Jul – Sep','Career, money & experiences'],['Oct – Dec','Becoming her']],focus:'Focus',prio:'Priority',
 myBoards:"My boards",seeAll:"See all my pins",pinsN:"pins",addWhat:"Add to this board",tPhoto:"Photo",tPhotoS:"from your gallery",tText:"Phrase",tTextS:"a goal, a quote",tStk:"Sticker",tStkS:"a little label",bEmpty:"This board is still empty. Start with a photo or a phrase just above.",colHint:"Drag things around to build your collage.",added:"Added!",vH:'Vision board',vP:'Pick a board, then fill it with photos, phrases and stickers. Like Pinterest: one board for each area of your life.',vs:['Style & beauty','Body & wellness','Career & income','Relationships & social life','Home & lifestyle'],addPh:'Add an idea',add:'Add',photo:'+ Photo',empty:'Nothing yet.',all:'All',pins:'Grid',collage:'Collage',vEmpty:'Your board is empty. Add a photo, a phrase or a sticker.',stk:['dream big','my year','2027','soft life','locked in','yes to me','main character'],
 sH:'My new standards',sP:'What the new you does without negotiating. Tick your non-negotiables every day.',ss:['Daily non-negotiables','Weekly routine','Monthly reset','Money check-in','Deep work hours'],today:'today',
 wNote:"My week in one line",wNoteP:"The mood, the rule, the intention…",wH:'My ideal week',wP:'What does your perfect week actually look like? Use your real classes and real commute.',days:['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'],dayPh:'Classes, gym, writing, plans…',
 cH:'Contract with myself',c1:'I, {n}, am entering {e}.',c2:'My word for 2027: {w}.',c3:'My priority transformations: {t}.',c4:'Every day, no negotiating: {d}.',c5:'I keep my promises, even the small ones.',nameless:'the woman I\'m becoming',eraless:'my new era',none:'to be decided',sign:'Sign here with your finger or mouse',clear:'Clear',copy:'Copy my plan',copied:'Copied!',copyFail:'Select the text below to copy it.',plan:'MY 2027 MASTER PLAN',big:'Photo too heavy to save: it will stay until you close the page.',foot:'Your answers stay only in this browser.'},
-es:{acc:'Mi cuenta',accOn:'Sesión iniciada',accOnP:'Tu Master Plan se guarda en tu cuenta y se sincroniza entre tu móvil y tu ordenador.',accOff:'Aún sin sesión',accOffP:'Tu cuenta de Master Plan es tu cuenta de Claude. Inicia sesión (o crea una cuenta gratis) en claude.ai y vuelve a abrir este enlace: tu plan se guardará y sincronizará en todos tus dispositivos.',accLocal:'Mientras tanto, todo se guarda en este dispositivo.',accWait:'Conectando con tu cuenta…',sync:'Sincronizar ahora',synced:'Última sincronización',noPh:'Tus fotos se quedan en este dispositivo: pesan demasiado para tu cuenta.',signup:'Ir a claude.ai',set:'Ajustes',lng:'Idioma',thm:'Tema',close:'Cerrar',thn:['Cereza','Bailarina','Noir','Matcha','Océano','Moca'],tabs:['Portada','Auditoría','Trimestres','Visión','Estándares','Semana','Contrato'],coverK:'El archivador de',title:'Master Plan',yr:'2027 – ∞',name:'Mi nombre',namePh:'Escribe tu nombre',era:'El nombre de mi era',eraPh:'The Discipline Era…',spin:'Inspírame',word:'Mi palabra del año',wordPh:'o tu propia palabra',words:['Disciplina','Confianza','Libertad','Audacia','Paz','Construir','Abundancia','Foco'],sticker:'Locked in.',coverNote:'Rellena cada pestaña a tu ritmo. Todo se guarda en este navegador.',
+es:{newBoard:"Nuevo tablero",newBoardS:"crea tu propio tablero",custom:"Personalizar",bnL:"Nombre del tablero",bcol:"Color del tablero",bbg:"Fondo del collage",bgs:["Puntos", "Cuadrícula", "Liso", "Lino"],delB:"Eliminar este tablero",delB2:"¿Segura? Haz clic otra vez para eliminar el tablero y sus pins",editPin:"Editar pin",ptext:"Texto",pcol:"Color",pst:"Estilo del texto",psts:["Escritura", "Chic", "Máquina", "Negrita"],pmove:"Tablero",pcover:"Usar como portada del tablero",pcoverOn:"Portada del tablero ✓",pdel:"Eliminar este pin",done:"Listo",myStk:"Escribe tu propio sticker",create:"Crear",pp:"Foto de perfil",ppAdd:"Añadir una foto",ppChg:"Cambiar",ppDel:"Quitar",edit:"Editar",fnt:'Escritura',fnn:['Elegante','Moderna','Máquina de escribir','Manuscrita'],fns:'Sueña en grande',acc:'Mi cuenta',accOn:'Sesión iniciada',accOnP:'Tu Master Plan se guarda en tu cuenta y se sincroniza entre tu móvil y tu ordenador.',accOff:'Aún sin sesión',accOffP:'Tu cuenta de Master Plan es tu cuenta de Claude. Inicia sesión (o crea una cuenta gratis) en claude.ai y vuelve a abrir este enlace: tu plan se guardará y sincronizará en todos tus dispositivos.',accLocal:'Mientras tanto, todo se guarda en este dispositivo.',accWait:'Conectando con tu cuenta…',sync:'Sincronizar ahora',synced:'Última sincronización',noPh:'Tus fotos se quedan en este dispositivo: pesan demasiado para tu cuenta.',signup:'Ir a claude.ai',set:'Ajustes',lng:'Idioma',thm:'Tema',close:'Cerrar',thn:['Cereza','Bailarina','Noir','Matcha','Océano','Moca'],tabs:['Portada','Auditoría','Trimestres','Visión','Estándares','Semana','Contrato'],coverK:'El archivador de',title:'Master Plan',yr:'2027 – ∞',name:'Mi nombre',namePh:'Escribe tu nombre',era:'El nombre de mi era',eraPh:'The Discipline Era…',spin:'Inspírame',word:'Mi palabra del año',wordPh:'o tu propia palabra',words:['Disciplina','Confianza','Libertad','Audacia','Paz','Construir','Abundancia','Foco'],sticker:'Locked in.',coverNote:'Rellena cada pestaña a tu ritmo. Todo se guarda en este navegador.',
 auditH:'Auditoría de vida',auditP:'Puntúa cada área del 1 al 10. Sé sincera: es tu punto de partida, no una nota.',areas:['Imagen','Salud y deporte','Estudios y carrera','Finanzas','Relaciones','Mentalidad','Estilo de vida','Diversión'],top3:'Las 3 áreas que más necesitan transformarse',
 qH:'Un año, cuatro estaciones',qP:'Deja de querer cambiarlo todo en enero. Cada trimestre tiene un solo foco y tres prioridades.',qs:[['Ene – Mar','Reset y rutinas'],['Abr – Jun','Mejora de estilo y vida'],['Jul – Sep','Carrera, dinero y experiencias'],['Oct – Dic','Convertirme en ella']],focus:'Foco',prio:'Prioridad',
 myBoards:"Mis tableros",seeAll:"Ver todos mis pins",pinsN:"pins",addWhat:"Añadir a este tablero",tPhoto:"Foto",tPhotoS:"desde tu galería",tText:"Frase",tTextS:"un objetivo, una cita",tStk:"Sticker",tStkS:"una pequeña etiqueta",bEmpty:"Este tablero aún está vacío. Empieza con una foto o una frase justo arriba.",colHint:"Arrastra los elementos para crear tu collage.",added:"¡Añadido!",vH:'Vision board',vP:'Elige un tablero y llénalo de fotos, frases y stickers. Como en Pinterest: un tablero para cada área de tu vida.',vs:['Estilo y belleza','Cuerpo y bienestar','Carrera e ingresos','Relaciones y vida social','Hogar y estilo de vida'],addPh:'Añade una idea',add:'Añadir',photo:'+ Foto',empty:'Nada por ahora.',all:'Todo',pins:'Cuadrícula',collage:'Collage',vEmpty:'Tu tablero está vacío. Añade una foto, una frase o un sticker.',stk:['sueña en grande','mi año','2027','soft life','locked in','sí a mí','main character'],
@@ -250,10 +289,28 @@ const def=()=>({lang:['en','es'].includes(nl)?nl:'fr',tab:0,name:'',era:'',word:
 let S=def();
 try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&typeof o==='object')S=Object.assign(def(),o)}catch(e){}
 const TH={'cherry':['#2b0710','#7d1631','#fff8f5','#e0607e','#f7c6d0'],'ballet':['#f2c9d4','#b0305a','#fffafb','#f06292','#ffe0e8'],'noir':['#0e0e10','#1c1a1d','#fbf9f6','#b08d5e','#ece6df'],'matcha':['#1f2b1e','#3f5a36','#fbfaf3','#86ad6f','#dcebcf'],'ocean':['#0b1e33','#1f4e79','#f8fbff','#5b9bd5','#cfe3f5'],'mocha':['#2a1c14','#6b4226','#fdf8f2','#c08552','#f0dcc8']};
-const NC=['#f7c6d0','#fbe3a8','#cfe8d8','#c9e2ef','#e3cdee','var(--cherry)'];
+const NC=['#f7c6d0','#fbe3a8','#cfe8d8','#c9e2ef','#e3cdee','var(--cherry)','#ffffff','#2a2428'];
 const mk=(b,k,v)=>({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),b,k,v,x:+(Math.random()*60+3).toFixed(1),y:Math.round(Math.random()*360+16),r:+(Math.random()*12-6).toFixed(1),c:Math.floor(Math.random()*NC.length)});
 if(!Array.isArray(S.pins)){S.pins=[];(S.ph||[]).forEach((a,b)=>a.forEach(v=>S.pins.push(mk(b,'i',v))));(S.v||[]).forEach((a,b)=>a.forEach(v=>S.pins.push(mk(b,'n',v))))}
 if(S.vf==null)S.vf=-1;if(!S.vm)S.vm='pin';
+const BCOL=['#f7c6d0','#ffd3c4','#fbe3a8','#cfe8d8','#c9e2ef','#e3cdee','#d9c2a7','#3a3236'];
+if(!Array.isArray(S.boards))S.boards=[0,1,2,3,4].map(i=>({id:i,n:'',c:null,bg:'dots',cv:''}));
+if(S.vf===5)S.vf='all';
+const bName=(b,x)=>(b&&b.n)||(b&&x.vs[b.id])||x.newBoard;
+const bCol=b=>b.c!=null&&BCOL[b.c]?BCOL[b.c]:COL[(b.id+1)%7];
+const dk=p=>p.k=='n'&&(p.c==5||p.c==7);
+let custOpen=false,delArm=false,editPin=null;
+function pinPanel(x){const p=S.pins.find(q=>q.id===editPin);if(!p){editPin=null;return ''}
+const pv=p.k=='i'?`<img src="${esc(p.v)}" alt="" class="pvimg">`:`<div class="pin ${p.k}${dk(p)?' d':''} st-${p.st||'hand'} pvn" style="--n:${NC[p.c]||NC[0]}"><p id="pvt">${esc(p.v)}</p></div>`;
+const bd=S.boards.find(b=>b.id===p.b);
+return `<div class="ov" data-act="close"><div class="sp" role="dialog" aria-modal="true" aria-label="${x.editPin}"><header><h2>${x.editPin}</h2><button class="btn" data-act="close">${x.done}</button></header>${pv}
+${p.k!='i'?`<label class="fl"><span>${x.ptext}</span><textarea class="add" rows="2" data-pe="${esc(p.id)}" style="border-radius:12px;padding:10px 14px;width:100%">${esc(p.v)}</textarea></label>`:''}
+${p.k=='n'?`<h3>${x.pcol}</h3><div class="sw">${NC.map((c,i)=>`<button class="swb${p.c==i?' on':''}" data-act="pc" data-i="${i}" style="--s:${c}" aria-label="${i+1}"></button>`).join('')}</div><h3>${x.pst}</h3><div class="pst">${['hand','serif','type','bold'].map((s,i)=>`<button class="mini st-${s}${(p.st||'hand')==s?' on':''}" data-act="ps" data-v="${s}">${x.psts[i]}</button>`).join('')}</div>`:''}
+<h3>${x.pmove}</h3><select class="add" data-pm="${esc(p.id)}" style="width:100%;border-radius:12px">${S.boards.map(b=>`<option value="${b.id}"${b.id===p.b?' selected':''}>${esc(bName(b,x))}</option>`).join('')}</select>
+${p.k=='i'&&bd?`<button class="btn ghost" style="width:100%;margin-top:14px" data-act="pcover"${bd.cv===p.id?' disabled':''}>${bd.cv===p.id?x.pcoverOn:x.pcover}</button>`:''}
+<button class="linkb dz" data-act="vdel" data-id="${esc(p.id)}">${x.pdel}</button></div></div>`}
+function avBlock(x){return `<div class="avrow"><label class="av" title="${x.pp}">${S.avatar?`<img src="${esc(S.avatar)}" alt="">`:`<span>${esc(((S.name||'').trim()[0]||'+').toUpperCase())}</span>`}<input type="file" accept="image/*" id="avfile" hidden></label><div><b>${x.pp}</b><div class="row" style="gap:6px;margin-top:4px"><label class="btn ghost" style="display:inline-flex;align-items:center">${S.avatar?x.ppChg:x.ppAdd}<input type="file" accept="image/*" id="avfile2" hidden></label>${S.avatar?`<button class="btn ghost" data-act="avdel">${x.ppDel}</button>`:''}</div></div></div>`}
+function setAvatar(f){const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const z=192,c=document.createElement('canvas'),m=Math.min(im.width,im.height);c.width=c.height=z;c.getContext('2d').drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,z,z);S.avatar=c.toDataURL('image/jpeg',.8);save();render();if(accOpen&&typeof acName=='function')acName()};im.src=fr.result};fr.readAsDataURL(f)}
 const $=s=>document.querySelector(s);
 const page=$('#page'),tabs=$('#tabs'),toastEl=$('#toast');
 const t=()=>T[S.lang]||T.fr;
@@ -340,7 +397,7 @@ else body=`<div class="atabs" role="tablist"><button role="tab" aria-selected="$
 <label class="fl"><span>${x.pw}</span><div class="pwrow"><input class="add" id="acpw" type="${C.show?'text':'password'}" autocomplete="${C.mode=='up'?'new-password':'current-password'}"><button type="button" class="linkb" data-act="pwshow">${C.show?x.hide:x.show}</button></div></label>${msg}
 <button class="btn" style="width:100%"${bz}>${C.busy?'…':C.mode=='up'?x.up:x.inB}</button></form>
 ${C.mode=='in'?`<button class="linkb" data-act="forgot">${x.forgot}</button>`:`<p class="k" style="margin-top:12px">${x.accLocal}</p>`}`;
-return `<div class="ov" data-act="close"><div class="sp" role="dialog" aria-modal="true" aria-label="${x.acc}"><header><h2>${x.acc}</h2><button class="btn ghost" data-act="close">${x.close}</button></header>${body}</div></div>`}
+return `<div class="ov" data-act="close"><div class="sp" role="dialog" aria-modal="true" aria-label="${x.acc}"><header><h2>${x.acc}</h2><button class="btn ghost" data-act="close">${x.close}</button></header>${avBlock(x)}${body}</div></div>`}
 function acName(){const n=$('#acname');if(!n)return;const nm=(C.me&&C.me.name)||'';n.textContent=nm||t().accOn;const i=$('#acini');if(i)i.textContent=(nm.trim()[0]||'·').toUpperCase()}
 const low3=x=>S.audit.map((v,i)=>[v,i]).sort((a,b)=>a[0]-b[0]).slice(0,3).map(p=>x.areas[p[1]]);
 const fill=(s,m)=>Object.keys(m).reduce((a,k)=>a.split('{'+k+'}').join(m[k]),s);
@@ -361,19 +418,25 @@ x=>`<h2>${x.auditH}</h2><p class="lead">${x.auditP}</p>
 x=>`<h2>${x.qH}</h2><p class="lead">${x.qP}</p><div class="grid car qg" tabindex="0">${x.qs.map((q,i)=>`<article class="card qc" style="--c:${COL[i+1]}"><header><b>Q${i+1}</b><span>${q[0]}</span></header>
 <label class="fl" style="margin:8px 0"><span>${x.focus}</span><input class="ln" data-k="q.${i}.f" value="${esc(S.q[i].f)}" placeholder="${q[1]}"></label>
 ${[0,1,2].map(j=>`<label class="pr"><span>${j+1}</span><input class="ln" data-k="q.${i}.p.${j}" value="${esc(S.q[i].p[j])}" placeholder="${x.prio} ${j+1}"></label>`).join('')}</article>`).join('')}</div>${CN}`,
-x=>{const f=S.vf==null?-1:S.vf,cnt=b=>S.pins.filter(p=>p.b==b).length;
+x=>{const f=S.vf==null?-1:S.vf,cnt=b=>S.pins.filter(p=>p.b===b).length,bd=S.boards.find(b=>b.id===f);
 const IC={i:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>',n:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h9"/></svg>',s:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg>'};
-if(f<0||f>5)return `<h2>${x.vH}</h2><p class="lead">${x.vP}</p><div class="boardsG">${x.vs.map((n,i)=>{const ph=S.pins.filter(p=>p.b==i&&p.k=='i').slice(-3),tx=S.pins.filter(p=>p.b==i&&p.k!='i').slice(-1)[0];
-return `<button class="bc" data-act="vf" data-i="${i}" style="--c:${COL[(i+1)%7]}"><span class="cov">${ph.length?ph.map(p=>`<img src="${esc(p.v)}" alt="">`).join(''):`<em>${tx?esc(tx.v):'+'}</em>`}</span><b>${n}</b><small>${cnt(i)} ${x.pinsN}</small></button>`}).join('')}</div>${S.pins.length?`<p style="margin-top:18px"><button class="btn ghost" data-act="vf" data-i="5">${x.seeAll} (${S.pins.length})</button></p>`:''}`;
-const all=f==5,list=S.pins.filter(p=>all||p.b==f);
+if(f!=='all'&&!bd)return `<h2>${x.vH}</h2><p class="lead">${x.vP}</p><div class="boardsG">${S.boards.map(b=>{const cv=S.pins.find(p=>p.id===b.cv&&p.k=='i'),ph=cv?[cv]:S.pins.filter(p=>p.b===b.id&&p.k=='i').slice(-3),tx=S.pins.filter(p=>p.b===b.id&&p.k!='i').slice(-1)[0];
+return `<button class="bc" data-act="vf" data-i="${b.id}" style="--c:${bCol(b)}"><span class="cov">${ph.length?ph.map(p=>`<img src="${esc(p.v)}" alt="">`).join(''):`<em>${tx?esc(tx.v):'+'}</em>`}</span><b>${esc(bName(b,x))}</b><small>${cnt(b.id)} ${x.pinsN}</small></button>`}).join('')}<button class="bc nb" data-act="newb"><span class="cov"><em>+</em></span><b>${x.newBoard}</b><small>${x.newBoardS}</small></button></div>${S.pins.length?`<p style="margin-top:18px"><button class="btn ghost" data-act="vf" data-v="all">${x.seeAll} (${S.pins.length})</button></p>`:''}`;
+const all=f==='all',list=S.pins.filter(p=>all||p.b===f);
+const cls=p=>`${p.k}${dk(p)?' d':''} st-${p.st||'hand'}`;
 const body=p=>p.k=='i'?`<img src="${esc(p.v)}" alt="">`:`<p>${esc(p.v)}</p>`;
-const del=p=>`<button class="x" data-act="vdel" data-id="${esc(p.id)}" aria-label="×">×</button>`;
+const btns=p=>`<button class="x ed" data-act="pedit" data-id="${esc(p.id)}" aria-label="${x.edit}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button><button class="x" data-act="vdel" data-id="${esc(p.id)}" aria-label="${x.pdel}">×</button>`;
 const view=!list.length?`<p class="empty">${x.bEmpty}</p>`:S.vm=='col'
-?`<div class="col" id="col" style="height:${Math.max(560,...list.map(p=>p.y+280))}px">${list.map(p=>`<div class="ci ${p.k}${p.c==5?' d':''}" data-id="${esc(p.id)}" style="left:${+p.x}%;top:${+p.y}px;--r:${+p.r}deg;--n:${NC[p.c]||NC[0]}">${p.k=='i'?`<img src="${esc(p.v)}" alt="">`:esc(p.v)}${del(p)}</div>`).join('')}</div>`
-:`<div class="mas">${list.map(p=>`<figure class="pin ${p.k}${p.c==5?' d':''}" style="--n:${NC[p.c]||NC[0]}">${body(p)}${all?`<figcaption>${x.vs[p.b]||''}</figcaption>`:''}${del(p)}</figure>`).join('')}</div>`;
+?`<div class="col bg-${(bd&&bd.bg)||'dots'}" id="col" style="height:${Math.max(560,...list.map(p=>p.y+280))}px">${list.map(p=>`<div class="ci ${cls(p)}" data-id="${esc(p.id)}" style="left:${+p.x}%;top:${+p.y}px;--r:${+p.r}deg;--n:${NC[p.c]||NC[0]}">${p.k=='i'?`<img src="${esc(p.v)}" alt="">`:esc(p.v)}${btns(p)}</div>`).join('')}</div>`
+:`<div class="mas">${list.map(p=>{const pb=S.boards.find(b=>b.id===p.b);return `<figure class="pin ${cls(p)}" style="--n:${NC[p.c]||NC[0]}">${body(p)}${all&&pb?`<figcaption>${esc(bName(pb,x))}</figcaption>`:''}${btns(p)}</figure>`}).join('')}</div>`;
 const add=all?'':`<div class="addbox"><p class="k">${x.addWhat}</p><div class="tiles"><label class="tile">${IC.i}<b>${x.tPhoto}</b><small>${x.tPhotoS}</small><input type="file" accept="image/*" multiple id="vfile" hidden></label><button class="tile${addMode=='n'?' on':''}" data-act="am" data-v="n" aria-pressed="${addMode=='n'}">${IC.n}<b>${x.tText}</b><small>${x.tTextS}</small></button><button class="tile${addMode=='s'?' on':''}" data-act="am" data-v="s" aria-pressed="${addMode=='s'}">${IC.s}<b>${x.tStk}</b><small>${x.tStkS}</small></button></div>
-${addMode=='n'?`<div class="addrow"><input class="add" id="vt" placeholder="${x.addPh}" aria-label="${x.tText}"><button class="btn" data-act="vadd">${x.add}</button></div>`:''}${addMode=='s'?`<div class="stks" style="margin:12px 0 0">${x.stk.map(s=>`<button class="mini" data-act="vstk" data-v="${esc(s)}">${s}</button>`).join('')}</div>`:''}</div>`;
-return `<button class="back" data-act="vf" data-i="-1">← ${x.myBoards}</button><div class="bh"><h2>${all?x.all:x.vs[f]}</h2>${list.length?`<div class="seg" role="group"><button data-act="vm" data-v="pin" class="${S.vm!='col'?'on':''}">${x.pins}</button><button data-act="vm" data-v="col" class="${S.vm=='col'?'on':''}">${x.collage}</button></div>`:''}</div>${add}${view}${S.vm=='col'&&list.length?`<p class="k" style="margin-top:8px">${x.colHint}</p>`:''}`},
+${addMode=='n'?`<div class="addrow"><input class="add" id="vt" placeholder="${x.addPh}" aria-label="${x.tText}"><button class="btn" data-act="vadd">${x.add}</button></div><div class="sw" role="group" aria-label="${x.pcol}">${NC.map((c,i)=>`<button class="swb${(S.nc||0)==i?' on':''}" data-act="nc" data-i="${i}" style="--s:${c}" aria-label="${i+1}"></button>`).join('')}</div>`:''}
+${addMode=='s'?`<div class="stks" style="margin:12px 0 0">${x.stk.map(s=>`<button class="mini" data-act="vstk" data-v="${esc(s)}">${s}</button>`).join('')}</div><div class="addrow"><input class="add" id="vs" placeholder="${x.myStk}" aria-label="${x.myStk}" maxlength="40"><button class="btn" data-act="vstkc">${x.create}</button></div>`:''}</div>`;
+const cust=bd&&custOpen?`<div class="addbox cust"><label class="fl"><span>${x.bnL}</span><input class="add" data-bn="${bd.id}" value="${esc(bName(bd,x))}" maxlength="40"></label>
+<p class="k">${x.bcol}</p><div class="sw">${BCOL.map((c,i)=>`<button class="swb${bd.c===i?' on':''}" data-act="bcol" data-i="${i}" style="--s:${c}" aria-label="${i+1}"></button>`).join('')}</div>
+<p class="k">${x.bbg}</p><div class="bgs">${['dots','grid','plain','linen'].map((g,i)=>`<button class="bgb bg-${g}${(bd.bg||'dots')==g?' on':''}" data-act="bbg" data-v="${g}"><span>${x.bgs[i]}</span></button>`).join('')}</div>
+<button class="linkb dz" data-act="delb">${delArm?x.delB2:x.delB}</button></div>`:'';
+return `<button class="back" data-act="vf" data-i="-1">← ${x.myBoards}</button><div class="bh"><h2>${all?x.all:esc(bName(bd,x))}</h2><div class="row" style="align-items:center">${bd?`<button class="btn ghost${custOpen?' on':''}" data-act="cust" aria-expanded="${custOpen}">${x.custom}</button>`:''}${list.length?`<div class="seg" role="group"><button data-act="vm" data-v="pin" class="${S.vm!='col'?'on':''}">${x.pins}</button><button data-act="vm" data-v="col" class="${S.vm=='col'?'on':''}">${x.collage}</button></div>`:''}</div></div>${cust}${add}${view}${S.vm=='col'&&list.length?`<p class="k" style="margin-top:8px">${x.colHint}</p>`:''}`},
 x=>{const d=S.done[today()]||{},x2=x,card=i=>{const n=x2.ss[i];return `<article class="card${i?'':' daily'}"><h3>${n}${i?'':` <small class="k" id="prog"></small>`}</h3>${i?'':'<div class="bar"><i id="barI"></i></div>'}
 <ul class="list">${S.s[i].map((v,j)=>`<li>${i?'<span class="dot"></span>':`<input type="checkbox" data-chk="${j}"${d[j]?' checked':''} aria-label="${esc(v)}">`}<span>${esc(v)}</span><button class="x" data-act="del" data-g="s" data-i="${i}" data-j="${j}" aria-label="×">×</button></li>`).join('')}</ul>${S.s[i].length?'':`<p class="empty">${x.empty}</p>`}${addRow('s',i,x)}</article>`};return `<h2>${x.sH}</h2><p class="lead">${x.sP}</p>${card(0)}<div class="grid car" tabindex="0">${[1,2,3,4].map(card).join('')}</div>${CN}`},
 x=>{const ab=x.days.map(d=>d.slice(0,3)),cur=S.wd??((new Date().getDay()+6)%7);return `<h2>${x.wH}</h2><p class="lead">${x.wP}</p><div class="dpills" role="group">${x.days.map((d,i)=>`<button data-act="wd" data-i="${i}" class="${i==cur?'on':''}${S.w[i]?' f':''}" aria-label="${d}" aria-pressed="${i==cur}">${d[0]}</button>`).join('')}</div><div class="wkg">${x.days.map((d,i)=>`<label class="wd${i==cur?' act':''}" style="--c:${COL[i%7]}"><header><b>${d}</b><span>${ab[i]}</span></header><textarea data-k="w.${i}" placeholder="${x.dayPh}" aria-label="${d}">${esc(S.w[i])}</textarea></label>`).join('')}<label class="wd note"><header><b>${x.wNote}</b></header><textarea data-k="wn" placeholder="${x.wNoteP}" aria-label="${x.wNote}">${esc(S.wn||'')}</textarea></label></div>`},
@@ -401,12 +464,13 @@ c.onpointermove=e=>{if(!dn)return;g.lineTo(e.offsetX,e.offsetY);g.stroke()};
 c.onpointerup=c.onpointercancel=()=>{if(!dn)return;dn=false;S.sig=c.toDataURL();save()}}
 
 function render(turn){const x=t(),i=S.tab;document.documentElement.lang=S.lang;
-document.documentElement.dataset.mp=TH[S.theme]?S.theme:'cherry';
-$('#acct').innerHTML=`<button class="acc ${C.st}" data-act="acc" aria-haspopup="dialog" aria-label="${x.acc}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button>`;
+document.documentElement.dataset.mp=TH[S.theme]?S.theme:'cherry';document.documentElement.dataset.font=S.font||'elegant';
+$('#acct').innerHTML=S.avatar?`<button class="acc hasav ${C.st}" data-act="acc" aria-haspopup="dialog" aria-label="${x.acc}"><img src="${esc(S.avatar)}" alt=""></button>`:`<button class="acc ${C.st}" data-act="acc" aria-haspopup="dialog" aria-label="${x.acc}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button>`;
 $('#langs').innerHTML=`<button class="gear" data-act="set" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>${x.set}</button>`;
-$('#set').innerHTML=accOpen?accPanel(x):setOpen?`<div class="ov" data-act="close"><div class="sp" role="dialog" aria-modal="true" aria-label="${x.set}"><header><h2>${x.set}</h2><button class="btn ghost" data-act="close">${x.close}</button></header>
+$('#set').innerHTML=editPin?pinPanel(x):accOpen?accPanel(x):setOpen?`<div class="ov" data-act="close"><div class="sp" role="dialog" aria-modal="true" aria-label="${x.set}"><header><h2>${x.set}</h2><button class="btn ghost" data-act="close">${x.close}</button></header>
 <h3>${x.lng}</h3><div class="lg">${[['fr','Français'],['en','English'],['es','Español']].map(([l,n])=>`<button data-act="lang" data-v="${l}" class="${S.lang==l?'on':''}" aria-pressed="${S.lang==l}">${n}</button>`).join('')}</div>
-<h3>${x.thm}</h3><div class="thg">${Object.keys(TH).map((k,i)=>{const c=TH[k];return `<button class="th${(S.theme||'cherry')==k?' on':''}" data-act="theme" data-v="${k}" aria-pressed="${(S.theme||'cherry')==k}"><i style="--d:${c[0]};--c:${c[1]};--pp:${c[2]};--a:${c[3]};--bl:${c[4]}"><b></b><u></u></i>${x.thn[i]}</button>`}).join('')}</div></div></div>`:'';
+<h3>${x.thm}</h3><div class="thg">${Object.keys(TH).map((k,i)=>{const c=TH[k];return `<button class="th${(S.theme||'cherry')==k?' on':''}" data-act="theme" data-v="${k}" aria-pressed="${(S.theme||'cherry')==k}"><i style="--d:${c[0]};--c:${c[1]};--pp:${c[2]};--a:${c[3]};--bl:${c[4]}"><b></b><u></u></i>${x.thn[i]}</button>`}).join('')}</div>
+<h3>${x.fnt}</h3><div class="fng">${['elegant','modern','type','hand'].map((k,i)=>`<button class="fo${(S.font||'elegant')==k?' on':''}" data-act="font" data-v="${k}" data-font="${k}" aria-pressed="${(S.font||'elegant')==k}"><span>${x.fns}</span><small>${x.fnn[i]}</small></button>`).join('')}</div></div></div>`:'';
 tabs.innerHTML=x.tabs.map((n,k)=>`<button data-act="tab" data-i="${k}" style="--c:${COL[k]}"${k==i?' aria-current="page"':''}>${n}</button>`).join('');
 page.innerHTML=P[i](x)+`<div class="pn">${i>0?`<button class="btn ghost" data-act="tab" data-i="${i-1}">← ${x.tabs[i-1]}</button>`:'<span></span>'}${i<6?`<button class="btn" data-act="tab" data-i="${i+1}">${x.tabs[i+1]} →</button>`:''}</div>`;
 $('#foot').textContent=C.st=='on'?x.accOnP:x.foot;
@@ -416,27 +480,39 @@ if(turn){page.classList.remove('turn');void page.offsetWidth;page.classList.add(
 function setPath(k,v){const p=k.split('.');let o=S;for(let j=0;j<p.length-1;j++)o=o[p[j]];o[p[p.length-1]]=v}
 function add(inp){if(!inp)return;const g=inp.dataset.add,i=+inp.dataset.i,v=inp.value.trim();if(!v)return;S[g][i].push(v);save();render();const n=$(`[data-add="${g}"][data-i="${i}"]`);if(n)n.focus()}
 function addPhoto(b,f){const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const m=420,k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);S.pins.push(mk(b,'i',c.toDataURL('image/jpeg',.72)));save();render()};im.src=fr.result};fr.readAsDataURL(f)}
-const board=()=>S.vf>=0&&S.vf<5?S.vf:0;
+const board=()=>S.boards.some(b=>b.id===S.vf)?S.vf:(S.boards[0]||{id:0}).id;
 let addMode='';
-function vadd(k,v){v=(v||'').trim();if(!v)return;S.pins.push(mk(board(),k,v));save();render();if(k=='n'){const n=$('#vt');if(n)n.focus()}toast(t().added)}
+function vadd(k,v){v=(v||'').trim();if(!v)return;const np=mk(board(),k,v);if(k=='n')np.c=S.nc||0;S.pins.push(np);save();render();if(k=='n'){const n=$('#vt');if(n)n.focus()}toast(t().added)}
 let drag=null,zt=10;
 page.addEventListener('pointerdown',e=>{const it=e.target.closest('.ci');if(!it||e.target.closest('.x'))return;const r=$('#col').getBoundingClientRect(),ir=it.getBoundingClientRect();drag={it,r,dx:e.clientX-ir.left,dy:e.clientY-ir.top};try{it.setPointerCapture(e.pointerId)}catch(_){}it.classList.add('drag');it.style.zIndex=++zt;e.preventDefault()});
 page.addEventListener('pointermove',e=>{if(!drag)return;const{it,r,dx,dy}=drag,x=Math.max(0,Math.min(r.width-it.offsetWidth,e.clientX-r.left-dx)),y=Math.max(0,e.clientY-r.top-dy);it.style.left=(x/r.width*100).toFixed(1)+'%';it.style.top=Math.round(y)+'px'});
 const drop=()=>{if(!drag)return;const{it}=drag,p=S.pins.find(q=>q.id==it.dataset.id);if(p){p.x=parseFloat(it.style.left);p.y=parseFloat(it.style.top);S.pins.push(...S.pins.splice(S.pins.indexOf(p),1))}it.classList.remove('drag');drag=null;save()};
 page.addEventListener('pointerup',drop);page.addEventListener('pointercancel',drop);
-function planText(){const x=t(),L=[x.plan,'',`${x.name}: ${S.name}`,`${x.era}: ${S.era}`,`${x.word}: ${S.word}`,'',x.auditH,...x.areas.map((a,i)=>`- ${a}: ${S.audit[i]}/10`),`${x.top3}: ${low3(x).join(', ')}`,'',x.qH,...S.q.map((q,i)=>`- Q${i+1} (${x.qs[i][0]}) ${q.f||x.qs[i][1]}: ${q.p.filter(Boolean).join(' · ')}`),'',x.vH,...x.vs.map((n,i)=>`- ${n}: ${S.pins.filter(p=>p.b==i&&p.k!='i').map(p=>p.v).join(' · ')}`),'',x.sH,...x.ss.map((n,i)=>`- ${n}: ${S.s[i].join(' · ')}`),'',x.wH,...x.days.map((d,i)=>`- ${d}: ${S.w[i]}`),`- ${x.wNote}: ${S.wn||''}`];return L.join('\n')}
+function planText(){const x=t(),L=[x.plan,'',`${x.name}: ${S.name}`,`${x.era}: ${S.era}`,`${x.word}: ${S.word}`,'',x.auditH,...x.areas.map((a,i)=>`- ${a}: ${S.audit[i]}/10`),`${x.top3}: ${low3(x).join(', ')}`,'',x.qH,...S.q.map((q,i)=>`- Q${i+1} (${x.qs[i][0]}) ${q.f||x.qs[i][1]}: ${q.p.filter(Boolean).join(' · ')}`),'',x.vH,...S.boards.map(bd=>`- ${bName(bd,x)}: ${S.pins.filter(p=>p.b===bd.id&&p.k!='i').map(p=>p.v).join(' · ')}`),'',x.sH,...x.ss.map((n,i)=>`- ${n}: ${S.s[i].join(' · ')}`),'',x.wH,...x.days.map((d,i)=>`- ${d}: ${S.w[i]}`),`- ${x.wNote}: ${S.wn||''}`];return L.join('\n')}
 function copy(){const txt=planText(),x=t();const fail=()=>{const ta=$('#pt');ta.hidden=false;ta.value=txt;ta.focus();ta.select();toast(x.copyFail)};
 try{navigator.clipboard.writeText(txt).then(()=>toast(x.copied),fail)}catch(e){fail()}}
 function spin(b){const inp=$('#era');b.disabled=true;let k=0;const iv=setInterval(()=>{inp.value=SPINS[Math.floor(Math.random()*SPINS.length)];if(++k>14){clearInterval(iv);S.era=inp.value;save();b.disabled=false}},70)}
 
 let setOpen=false,accOpen=false;
-document.addEventListener('keydown',e=>{if(e.key=='Escape'&&(setOpen||accOpen)){setOpen=accOpen=false;render()}});
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&(setOpen||accOpen||editPin)){setOpen=accOpen=false;editPin=null;render()}});
 document.addEventListener('submit',e=>{if(e.target.id=='authf'){e.preventDefault();C.view=='newpw'?setPw():auth()}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;if(b.classList.contains('ov')&&e.target!==b)return;const a=b.dataset.act,i=+b.dataset.i,j=+b.dataset.j;
 if(a=='tab'){S.tab=i;save();render(true);const bd=$('.binder');if(bd.getBoundingClientRect().top<0)bd.scrollIntoView({behavior:'smooth'})}
 else if(a=='lang'){S.lang=b.dataset.v;save();render()}
 else if(a=='set'){setOpen=true;render();const f=$('.sp .on');if(f)f.focus()}
-else if(a=='close'){setOpen=accOpen=false;render()}
+else if(a=='close'){setOpen=accOpen=false;editPin=null;render()}
+else if(a=='newb'){const id=Math.max(99,...S.boards.map(b=>b.id))+1;S.boards.push({id,n:'',c:S.boards.length%BCOL.length,bg:'dots',cv:''});S.vf=id;custOpen=true;addMode='';save();render(true);const q=$('[data-bn]');if(q){q.value='';q.placeholder=t().newBoard;q.focus()}}
+else if(a=='cust'){custOpen=!custOpen;delArm=false;render()}
+else if(a=='bcol'){const bd=S.boards.find(q=>q.id===S.vf);if(bd){bd.c=i;save();render()}}
+else if(a=='bbg'){const bd=S.boards.find(q=>q.id===S.vf);if(bd){bd.bg=b.dataset.v;if(S.vm!='col'&&S.pins.some(p=>p.b===bd.id))S.vm='col';save();render()}}
+else if(a=='delb'){if(!delArm){delArm=true;render();return}const id=S.vf;S.boards=S.boards.filter(q=>q.id!==id);S.pins=S.pins.filter(p=>p.b!==id);S.vf=-1;delArm=false;custOpen=false;save();render(true)}
+else if(a=='nc'){S.nc=i;save();render();const n=$('#vt');if(n)n.focus()}
+else if(a=='vstkc'){const v=($('#vs')||{}).value;vadd('s',v)}
+else if(a=='pedit'){editPin=b.dataset.id;render()}
+else if(a=='pc'){const p=S.pins.find(q=>q.id===editPin);if(p){p.c=i;save();render()}}
+else if(a=='ps'){const p=S.pins.find(q=>q.id===editPin);if(p){p.st=b.dataset.v;save();render()}}
+else if(a=='pcover'){const p=S.pins.find(q=>q.id===editPin),bd=p&&S.boards.find(q=>q.id===p.b);if(bd){bd.cv=p.id;save();render();toast(t().pcoverOn)}}
+else if(a=='avdel'){S.avatar='';save();render();if(typeof acName=='function')acName()}
 else if(a=='acc'){accOpen=true;render();acName()}
 else if(a=='sync'){pushNow()}
 else if(a=='amode'){em$();C.mode=b.dataset.v||(C.mode=='up'?'in':'up');C.msg='';render()}
@@ -446,28 +522,35 @@ else if(a=='forgot')forgot();
 else if(a=='goin'){C.view='form';C.mode='in';C.msg='';render();const q=$('#acpw');if(q)q.focus()}
 else if(a=='chgmail'){C.view='form';C.mode='up';C.msg='';render();const q=$('#acem');if(q){q.focus();q.select()}}
 else if(a=='logout'){C.view='form';C.mode='in';C.msg='';C.sb.auth.signOut()}
+else if(a=='font'){S.font=b.dataset.v;save();render();const f=$('.fo.on');if(f)f.focus()}
 else if(a=='theme'){S.theme=b.dataset.v;save();render();const f=$('.th.on');if(f)f.focus()}
 else if(a=='word'){S.word=b.dataset.v;save();render()}
 else if(a=='spin')spin(b);
 else if(a=='add')add(b.previousElementSibling);
 else if(a=='del'){S[b.dataset.g][i].splice(j,1);if(b.dataset.g=='s'&&i==0)delete S.done[today()];save();render()}
 else if(a=='car'){const c=b.parentElement.previousElementSibling;c.scrollBy({left:+b.dataset.v*c.clientWidth*.88,behavior:'smooth'})}
-else if(a=='vdel'){S.pins=S.pins.filter(p=>p.id!=b.dataset.id);save();render()}
+else if(a=='vdel'){S.pins=S.pins.filter(p=>p.id!=b.dataset.id);if(editPin==b.dataset.id)editPin=null;save();render()}
 else if(a=='wd'){S.wd=i;save();render()}
-else if(a=='vf'){S.vf=i;addMode='';save();render(true)}
+else if(a=='vf'){S.vf=b.dataset.v=='all'?'all':i;addMode='';custOpen=false;delArm=false;save();render(true)}
 else if(a=='am'){addMode=addMode==b.dataset.v?'':b.dataset.v;render();const n=$('#vt');if(n)n.focus()}
 else if(a=='vm'){S.vm=b.dataset.v;save();render()}
 else if(a=='vadd')vadd('n',($('#vt')||{}).value);
 else if(a=='vstk')vadd('s',b.dataset.v);
 else if(a=='clear'){S.sig='';save();render()}
 else if(a=='copy')copy()});
-page.addEventListener('input',e=>{const el=e.target;
+document.addEventListener('input',e=>{const el=e.target;
+if(el.dataset.bn!=null){const bd=S.boards.find(q=>q.id===+el.dataset.bn);if(bd){bd.n=el.value;save()}return}
+if(el.dataset.pe!=null){const p=S.pins.find(q=>q.id===el.dataset.pe);if(p){p.v=el.value;save();const pv=$('#pvt');if(pv)pv.textContent=el.value}return}
+if(!page.contains(el))return;
 if(el.dataset.k){setPath(el.dataset.k,el.value);save();if(el.dataset.k=='word')page.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c.dataset.v==el.value))}
 else if(el.dataset.r!=null){S.audit[+el.dataset.r]=+el.value;$('#o'+el.dataset.r).textContent=el.value;radar();save()}});
-page.addEventListener('change',e=>{const el=e.target;
+document.addEventListener('change',e=>{const el=e.target;
+if(el.id=='avfile'||el.id=='avfile2'){if(el.files&&el.files[0])setAvatar(el.files[0]);return}
+if(el.dataset.pm!=null){const p=S.pins.find(q=>q.id===el.dataset.pm);if(p){p.b=+el.value;save();render()}return}
+if(!page.contains(el))return;
 if(el.dataset.chk!=null){const k=today();const d=S.done[k]||(S.done[k]={});d[el.dataset.chk]=el.checked;Object.keys(S.done).forEach(z=>{if(z!=k)delete S.done[z]});save();prog()}
 else if(el.id=='vfile'&&el.files){const b=board();[...el.files].slice(0,12).forEach(f=>addPhoto(b,f))}});
-page.addEventListener('keydown',e=>{if(e.key!='Enter')return;if(e.target.dataset.add){e.preventDefault();add(e.target)}else if(e.target.id=='vt'){e.preventDefault();vadd('n',e.target.value)}});
+page.addEventListener('keydown',e=>{if(e.key!='Enter')return;if(e.target.dataset.add){e.preventDefault();add(e.target)}else if(e.target.id=='vt'){e.preventDefault();vadd('n',e.target.value)}else if(e.target.id=='vs'){e.preventDefault();vadd('s',e.target.value)}});
 let rz;window.addEventListener('resize',()=>{if(S.tab!=6)return;clearTimeout(rz);rz=setTimeout(sig,200)});
 render();
 cloudInit();
