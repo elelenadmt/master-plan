@@ -271,6 +271,20 @@ input[type=range]{accent-color:var(--cherry);width:100%;height:32px}
 .grt{display:inline;margin:0;min-height:0;padding:0;font-size:14px}
 .grpast{list-style:none;margin:10px 0 0;padding:0}.grpast li{padding:8px 0;border-top:1px solid var(--line);font-size:14px}.grpast b{display:block;color:var(--soft);font-size:13px;margin-bottom:2px}.grpast span{display:block;font:var(--hst) var(--hw) calc(19px*var(--hs))/1.3 var(--hf);color:var(--cherry)}
 .thg{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))!important}
+.cpick{margin:8px 0}.cpick summary{list-style:none;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 14px 0 8px;border-radius:999px;border:2px solid var(--line);background:#fff;cursor:pointer;font-weight:700;font-size:14px;color:var(--ink)}
+.cpick summary::-webkit-details-marker{display:none}
+.cdot{width:28px;height:28px;border-radius:50%;background:var(--s);box-shadow:inset 0 0 0 1px #0002;display:block}
+.chev{width:8px;height:8px;border-right:2px solid var(--soft);border-bottom:2px solid var(--soft);transform:rotate(45deg) translateY(-2px);transition:transform .2s}
+.cpick[open] .chev{transform:rotate(-135deg) translateY(-2px)}
+.cpop{margin-top:8px;padding:12px;border-radius:14px;background:#fff;box-shadow:0 0 0 1px var(--line),0 8px 20px #0002}
+.cpop .sw{margin:0}
+.thpick summary{padding-left:6px}.thmini{display:flex;width:54px;height:34px;border-radius:7px;background:var(--d);padding:5px 6px}.thmini b{flex:1;border-radius:3px 1px 1px 3px;background:var(--c)}.thmini u{flex:2;background:var(--pp);border-radius:1px 4px 4px 1px;display:flex;flex-direction:column;justify-content:center;gap:3px;padding:0 4px}.thmini u::before,.thmini u::after{content:"";height:3px;border-radius:2px;background:var(--a)}.thmini u::after{width:60%;background:var(--bl)}
+.thpick .cpop{max-height:60vh;overflow:auto}
+.pin.s.scol,.ci.s.scol,.stile.s.scol{background:var(--n)}
+.pin.s.scol p,.ci.s.scol,.stile.s.scol p{color:var(--cherry)}
+.pin.s.scol.d p,.ci.s.scol.d,.stile.s.scol.d p{color:#fff}
+.pin p,.ci,.stile p,.cov em{overflow-wrap:normal;hyphens:manual}.brk{overflow-wrap:anywhere!important}
+.ci.s{white-space:normal}
 .vtool{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center}
 .boards{margin:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%}
 .boards .chip{flex:none}.chip small{opacity:.65;margin-left:4px}
@@ -430,17 +444,25 @@ if(!Array.isArray(S.boards))S.boards=[0,1,2,3,4].map(i=>({id:i,n:'',c:null,bg:'d
 if(S.vf===5)S.vf='all';
 const bName=(b,x)=>(b&&b.n)||(b&&x.vs[b.id])||x.newBoard;
 const bCol=b=>b.c==='x'&&b.cc?b.cc:b.c!=null&&BCOL[b.c]?BCOL[b.c]:COL[(b.id+1)%7];
-const dk=p=>p.k=='n'&&lum(NC[p.c]||NC[0])<.45;
+const dk=p=>(p.k=='n'||(p.k=='s'&&p.sc))&&lum(NC[p.c]||NC[0])<.45;
+const cpick=(lab,cur,inner)=>`<details class="cpick"><summary><i class="cdot" style="--s:${cur}"></i><span>${lab}</span><b class="chev" aria-hidden="true"></b></summary><div class="cpop">${inner}</div></details>`;
+const curVm=()=>{const bd=S.boards.find(b=>b.id===S.vf);return bd?(bd.vm||'pin'):(S.vm||'pin')};
+function fitEl(el){el.style.removeProperty('font-size');el.classList.remove('brk');if(!el.clientWidth)return;let fs=parseFloat(getComputedStyle(el).fontSize)||16,n=0;const over=()=>el.scrollWidth>el.clientWidth+1||el.scrollHeight>el.clientHeight+1;while(over()&&fs>11&&n++<40){fs-=1;el.style.setProperty('font-size',fs+'px','important')}if(over())el.classList.add('brk')}
+function fitAll(){document.querySelectorAll('.pin.n p,.pin.s p,.ci.n,.ci.s,.stile p,.cov em,.tv .pin p,.pvn p').forEach(fitEl)}
+let fitT;const fitSoon=()=>{clearTimeout(fitT);fitT=setTimeout(fitAll,30)};
+try{document.fonts.ready.then(fitSoon)}catch(_){}
+window.addEventListener('resize',fitSoon);
+let thOpen=false;
 let custOpen=false,delArm=false,editPin=null,sortMode=false,lastN=0;
 const colsN=()=>{const w=(page&&page.clientWidth)||800;lastN=w<560?2:w<880?3:4;return lastN};
 const zr=(p,list)=>1+list.filter(q=>(q.z||0)<(p.z||0)).length;
 function reorder(ids){const set=new Set(ids),map=Object.fromEntries(S.pins.map(p=>[p.id,p]));let k=0;S.pins=S.pins.map(p=>set.has(p.id)?map[ids[k++]]:p);save()}
 function pinPanel(x){const p=S.pins.find(q=>q.id===editPin);if(!p){editPin=null;return ''}
-const pv=p.k=='i'?`<img src="${esc(p.v)}" alt="" class="pvimg">`:`<div class="pin ${p.k}${dk(p)?' d':''} st-${p.st||'hand'} pvn" style="--n:${NC[p.c]||NC[0]}"><p id="pvt">${esc(p.v)}</p></div>`;
+const pv=p.k=='i'?`<img src="${esc(p.v)}" alt="" class="pvimg">`:`<div class="pin ${p.k}${dk(p)?' d':''}${p.k=='s'&&p.sc?' scol':''} st-${p.st||'hand'} pvn" style="--n:${NC[p.c]||NC[0]}"><p id="pvt">${esc(p.v)}</p></div>`;
 const bd=S.boards.find(b=>b.id===p.b);
 return `<div class="ov" data-act="close"><div class="sp" role="dialog" aria-modal="true" aria-label="${x.editPin}"><header><h2>${x.editPin}</h2><button class="btn" data-act="close">${x.done}</button></header>${pv}
 ${p.k!='i'?`<label class="fl"><span>${x.ptext}</span><textarea class="add" rows="2" data-pe="${esc(p.id)}" style="border-radius:12px;padding:10px 14px;width:100%">${esc(p.v)}</textarea></label>`:''}
-${p.k=='n'?`<h3>${x.pcol}</h3><div class="sw">${NC.map((c,i)=>`<button class="swb${p.c==i?' on':''}" data-act="pc" data-i="${i}" style="--s:${c}" aria-label="${i+1}"></button>`).join('')}</div><h3>${x.pst}</h3><div class="pst">${['hand','serif','type','bold'].map((s,i)=>`<button class="mini st-${s}${(p.st||'hand')==s?' on':''}" data-act="ps" data-v="${s}">${x.psts[i]}</button>`).join('')}</div>`:''}
+${p.k=='s'?`<h3>${x.pcol}</h3>${cpick(x.pcol,p.sc?NC[p.c]:'var(--cherry)',`<div class="sw"><button class="swb${p.sc?'':' on'}" data-act="pc" data-i="-1" style="--s:var(--cherry)" aria-label="0"></button>${NC.map((c,i)=>`<button class="swb${p.sc&&p.c==i?' on':''}" data-act="pc" data-i="${i}" style="--s:${c}" aria-label="${i+1}"></button>`).join('')}</div>`)}`:''}${p.k=='n'?`<h3>${x.pcol}</h3>${cpick(x.pcol,NC[p.c]||NC[0],`<div class="sw">${NC.map((c,i)=>`<button class="swb${p.c==i?' on':''}" data-act="pc" data-i="${i}" style="--s:${c}" aria-label="${i+1}"></button>`).join('')}</div>`)}<h3>${x.pst}</h3><div class="pst">${['hand','serif','type','bold'].map((s,i)=>`<button class="mini st-${s}${(p.st||'hand')==s?' on':''}" data-act="ps" data-v="${s}">${x.psts[i]}</button>`).join('')}</div>`:''}
 <h3>${x.pmove}</h3><select class="add" data-pm="${esc(p.id)}" style="width:100%;border-radius:12px">${S.boards.map(b=>`<option value="${b.id}"${b.id===p.b?' selected':''}>${esc(bName(b,x))}</option>`).join('')}</select>
 ${p.k=='i'&&bd?`<button class="btn ghost" style="width:100%;margin-top:14px" data-act="pcover"${bd.cv===p.id?' disabled':''}>${bd.cv===p.id?x.pcoverOn:x.pcover}</button>`:''}
 <button class="linkb dz" data-act="vdel" data-id="${esc(p.id)}">${x.pdel}</button></div></div>`}
@@ -590,26 +612,26 @@ x=>`<h2>${x.auditH}</h2><p class="lead">${x.auditP}</p>
 x=>`<h2>${x.qH}</h2><p class="lead">${x.qP}</p><div class="grid car qg" tabindex="0">${x.qs.map((q,i)=>`<article class="card qc" style="--c:${COL[i+1]}"><header><b>Q${i+1}</b><span>${q[0]}</span></header>
 <label class="fl" style="margin:8px 0"><span>${x.focus}</span><input class="ln" data-k="q.${i}.f" value="${esc(S.q[i].f)}" placeholder="${q[1]}"></label>
 ${[0,1,2].map(j=>`<label class="pr"><span>${j+1}</span><input class="ln" data-k="q.${i}.p.${j}" value="${esc(S.q[i].p[j])}" placeholder="${x.prio} ${j+1}"></label>`).join('')}</article>`).join('')}</div>${CN}`,
-x=>{const f=S.vf==null?-1:S.vf,cnt=b=>S.pins.filter(p=>p.b===b).length,bd=S.boards.find(b=>b.id===f);
+x=>{const f=S.vf==null?-1:S.vf,cnt=b=>S.pins.filter(p=>p.b===b).length,bd=S.boards.find(b=>b.id===f),vm=bd?(bd.vm||'pin'):(S.vm||'pin');
 const IC={i:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>',n:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h9"/></svg>',s:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg>'};
 if(f!=='all'&&!bd)return `<h2>${x.vH}</h2><p class="lead">${x.vP}</p><div class="boardsG">${S.boards.map(b=>{const cv=S.pins.find(p=>p.id===b.cv&&p.k=='i'),ph=cv?[cv]:S.pins.filter(p=>p.b===b.id&&p.k=='i').slice(-3),tx=S.pins.filter(p=>p.b===b.id&&p.k!='i').slice(-1)[0];
 return `<button class="bc${lum(bCol(b))<.45?' dkc':''}" data-act="vf" data-i="${b.id}" style="--c:${bCol(b)}"><span class="cov">${ph.length?ph.map(p=>`<img src="${esc(p.v)}" alt="">`).join(''):`<em>${tx?esc(tx.v):'+'}</em>`}</span><b>${esc(bName(b,x))}</b><small>${cnt(b.id)} ${x.pinsN}</small></button>`}).join('')}<button class="bc nb" data-act="newb"><span class="cov"><em>+</em></span><b>${x.newBoard}</b><small>${x.newBoardS}</small></button></div>${S.pins.length?`<p style="margin-top:18px"><button class="btn ghost" data-act="vf" data-v="all">${x.seeAll} (${S.pins.length})</button></p>`:''}`;
 const all=f==='all',list=S.pins.filter(p=>all||p.b===f);
-const cls=p=>`${p.k}${dk(p)?' d':''} st-${p.st||'hand'}`;
+const cls=p=>`${p.k}${dk(p)?' d':''}${p.k=='s'&&p.sc?' scol':''} st-${p.st||'hand'}`;
 const body=p=>p.k=='i'?`<img src="${esc(p.v)}" alt="">`:`<p>${esc(p.v)}</p>`;
 const btns=p=>`<button class="x ed" data-act="pedit" data-id="${esc(p.id)}" aria-label="${x.edit}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button><button class="x" data-act="vdel" data-id="${esc(p.id)}" aria-label="${x.pdel}">×</button>`;
-const view=!list.length?`<p class="empty">${x.bEmpty}</p>`:S.vm=='col'
+const view=!list.length?`<p class="empty">${x.bEmpty}</p>`:vm=='col'
 ?`<div class="col bg-${(bd&&bd.bg)||'dots'}" id="col" style="height:${Math.max(560,...list.map(p=>p.y+280))}px">${list.map(p=>`<div class="ci ${cls(p)}" data-id="${esc(p.id)}" style="z-index:${zr(p,list)};left:${+p.x}%;top:${+p.y}px;--r:${+p.r}deg;--n:${NC[p.c]||NC[0]}">${p.k=='i'?`<img src="${esc(p.v)}" alt="">`:esc(p.v)}${btns(p)}</div>`).join('')}</div>`
-:sortMode?`<p class="sorthint">${x.sortHint}</p><div class="sortg" id="sortg">${list.map((p,j)=>`<div class="stile ${p.k}${dk(p)?' d':''}" data-id="${esc(p.id)}" style="--n:${NC[p.c]||NC[0]}">${p.k=='i'?`<img src="${esc(p.v)}" alt="">`:`<p>${esc(p.v)}</p>`}<span class="num">${j+1}</span><span class="arr"><button data-act="pmv" data-id="${esc(p.id)}" data-v="-1" aria-label="←"${j?'':' disabled'}>←</button><button data-act="pmv" data-id="${esc(p.id)}" data-v="1" aria-label="→"${j<list.length-1?'':' disabled'}>→</button></span></div>`).join('')}</div>`
+:sortMode?`<p class="sorthint">${x.sortHint}</p><div class="sortg" id="sortg">${list.map((p,j)=>`<div class="stile ${p.k}${dk(p)?' d':''}${p.k=='s'&&p.sc?' scol':''}" data-id="${esc(p.id)}" style="--n:${NC[p.c]||NC[0]}">${p.k=='i'?`<img src="${esc(p.v)}" alt="">`:`<p>${esc(p.v)}</p>`}<span class="num">${j+1}</span><span class="arr"><button data-act="pmv" data-id="${esc(p.id)}" data-v="-1" aria-label="←"${j?'':' disabled'}>←</button><button data-act="pmv" data-id="${esc(p.id)}" data-v="1" aria-label="→"${j<list.length-1?'':' disabled'}>→</button></span></div>`).join('')}</div>`
 :(()=>{const N=colsN(),cols=[...Array(N)].map(()=>[]);list.forEach((p,j)=>{const pb=S.boards.find(b=>b.id===p.b);cols[j%N].push(`<figure class="pin ${cls(p)}" style="--n:${NC[p.c]||NC[0]}">${body(p)}${all&&pb?`<figcaption>${esc(bName(pb,x))}</figcaption>`:''}${btns(p)}</figure>`)});return `<div class="mas2" style="--n:${N}">${cols.map(c=>`<div class="mcol">${c.join('')}</div>`).join('')}</div>`})();
 const add=all?'':`<div class="addbox"><p class="k">${x.addWhat}</p><div class="tiles"><label class="tile">${IC.i}<b>${x.tPhoto}</b><small>${x.tPhotoS}</small><input type="file" accept="image/*" multiple id="vfile" hidden></label><button class="tile${addMode=='n'?' on':''}" data-act="am" data-v="n" aria-pressed="${addMode=='n'}">${IC.n}<b>${x.tText}</b><small>${x.tTextS}</small></button><button class="tile${addMode=='s'?' on':''}" data-act="am" data-v="s" aria-pressed="${addMode=='s'}">${IC.s}<b>${x.tStk}</b><small>${x.tStkS}</small></button></div>
-${addMode=='n'?`<div class="addrow"><input class="add" id="vt" placeholder="${x.addPh}" aria-label="${x.tText}"><button class="btn" data-act="vadd">${x.add}</button></div><div class="sw" role="group" aria-label="${x.pcol}">${NC.map((c,i)=>`<button class="swb${(S.nc||0)==i?' on':''}" data-act="nc" data-i="${i}" style="--s:${c}" aria-label="${i+1}"></button>`).join('')}</div>`:''}
-${addMode=='s'?`<div class="stks" style="margin:12px 0 0">${x.stk.map(s=>`<button class="mini" data-act="vstk" data-v="${esc(s)}">${s}</button>`).join('')}</div><div class="addrow"><input class="add" id="vs" placeholder="${x.myStk}" aria-label="${x.myStk}" maxlength="40"><button class="btn" data-act="vstkc">${x.create}</button></div>`:''}</div>`;
+${addMode=='n'?`<div class="addrow"><input class="add" id="vt" placeholder="${x.addPh}" aria-label="${x.tText}"><button class="btn" data-act="vadd">${x.add}</button></div>${cpick(x.pcol,NC[S.nc||0],`<div class="sw">${NC.map((c,i)=>`<button class="swb${(S.nc||0)==i?' on':''}" data-act="nc" data-i="${i}" style="--s:${c}" aria-label="${i+1}"></button>`).join('')}</div>`)}`:''}
+${addMode=='s'?`${cpick(x.pcol,S.scc==null?'var(--cherry)':NC[S.scc],`<div class="sw"><button class="swb${S.scc==null?' on':''}" data-act="scc" data-i="-1" style="--s:var(--cherry)" aria-label="0"></button>${NC.map((c,i)=>`<button class="swb${S.scc===i?' on':''}" data-act="scc" data-i="${i}" style="--s:${c}" aria-label="${i+1}"></button>`).join('')}</div>`)}<div class="stks" style="margin:12px 0 0">${x.stk.map(s=>`<button class="mini" data-act="vstk" data-v="${esc(s)}">${s}</button>`).join('')}</div><div class="addrow"><input class="add" id="vs" placeholder="${x.myStk}" aria-label="${x.myStk}" maxlength="40"><button class="btn" data-act="vstkc">${x.create}</button></div>`:''}</div>`;
 const cust=bd&&custOpen?`<div class="addbox cust"><label class="fl"><span>${x.bnL}</span><input class="add" data-bn="${bd.id}" value="${esc(bName(bd,x))}" maxlength="40"></label>
-<p class="k">${x.bcol}</p><div class="sw">${BCOL.map((c,i)=>`<button class="swb${bd.c===i?' on':''}" data-act="bcol" data-i="${i}" style="--s:${c}" aria-label="${i+1}"></button>`).join('')}<label class="swb swc${bd.c==='x'?' on':''}" style="--s:${bd.cc||'#ffffff'}" title="${x.myCol}">+<input type="color" data-bcc="${bd.id}" value="${esc(bd.cc||'#e91e63')}" aria-label="${x.myCol}"></label></div>
+<p class="k">${x.bcol}</p>${cpick(x.bcol,bCol(bd),`<div class="sw">${BCOL.map((c,i)=>`<button class="swb${bd.c===i?' on':''}" data-act="bcol" data-i="${i}" style="--s:${c}" aria-label="${i+1}"></button>`).join('')}<label class="swb swc${bd.c==='x'?' on':''}" style="--s:${bd.cc||'#ffffff'}" title="${x.myCol}">+<input type="color" data-bcc="${bd.id}" value="${esc(bd.cc||'#e91e63')}" aria-label="${x.myCol}"></label></div>`)}
 <p class="k">${x.bbg}</p><div class="bgs">${['dots','grid','plain','linen'].map((g,i)=>`<button class="bgb bg-${g}${(bd.bg||'dots')==g?' on':''}" data-act="bbg" data-v="${g}"><span>${x.bgs[i]}</span></button>`).join('')}</div>
 <button class="linkb dz" data-act="delb">${delArm?x.delB2:x.delB}</button></div>`:'';
-return `<button class="back" data-act="vf" data-i="-1">← ${x.myBoards}</button><div class="bh"><h2>${all?x.all:esc(bName(bd,x))}</h2><div class="row" style="align-items:center">${bd?`<button class="btn ghost${custOpen?' on':''}" data-act="cust" aria-expanded="${custOpen}">${x.custom}</button>`:''}${list.length>1&&S.vm!='col'?`<button class="btn${sortMode?'':' ghost'}" data-act="sortm" aria-pressed="${sortMode}">${sortMode?x.done:x.sortB}</button>`:''}${list.length&&!sortMode?`<div class="seg" role="group"><button data-act="vm" data-v="pin" class="${S.vm!='col'?'on':''}">${x.pins}</button><button data-act="vm" data-v="col" class="${S.vm=='col'?'on':''}">${x.collage}</button></div>`:''}</div></div>${cust}${add}${view}${S.vm=='col'&&list.length?`<p class="k" style="margin-top:8px">${x.colHint}</p>`:''}`},
+return `<button class="back" data-act="vf" data-i="-1">← ${x.myBoards}</button><div class="bh"><h2>${all?x.all:esc(bName(bd,x))}</h2><div class="row" style="align-items:center">${bd?`<button class="btn ghost${custOpen?' on':''}" data-act="cust" aria-expanded="${custOpen}">${x.custom}</button>`:''}${list.length>1&&vm!='col'?`<button class="btn${sortMode?'':' ghost'}" data-act="sortm" aria-pressed="${sortMode}">${sortMode?x.done:x.sortB}</button>`:''}${list.length&&!sortMode?`<div class="seg" role="group"><button data-act="vm" data-v="pin" class="${vm!='col'?'on':''}">${x.pins}</button><button data-act="vm" data-v="col" class="${vm=='col'?'on':''}">${x.collage}</button></div>`:''}</div></div>${cust}${add}${view}${vm=='col'&&list.length?`<p class="k" style="margin-top:8px">${x.colHint}</p>`:''}`},
 x=>{const d=S.done[today()]||{},x2=x,card=i=>{const n=x2.ss[i];return `<article class="card${i?'':' daily'}"><h3>${n}${i?'':` <small class="k" id="prog"></small>`}</h3>${i?'':'<div class="bar"><i id="barI"></i></div>'}
 <ul class="list">${S.s[i].map((v,j)=>`<li>${i?'<span class="dot"></span>':`<input type="checkbox" data-chk="${j}"${d[j]?' checked':''} aria-label="${esc(v)}">`}<span>${esc(v)}</span><button class="x" data-act="del" data-g="s" data-i="${i}" data-j="${j}" aria-label="×">×</button></li>`).join('')}</ul>${S.s[i].length?'':`<p class="empty">${x.empty}</p>`}${addRow('s',i,x)}</article>`};return `<h2>${x.sH}</h2><p class="lead">${x.sP}</p>${card(0)}<div class="grid car" tabindex="0">${[1,2,3,4].map(card).join('')}</div>${CN}`},
 x=>{const ab=x.days.map(d=>d.slice(0,3)),cur=S.wd??((new Date().getDay()+6)%7);return `<h2>${x.wH}</h2><p class="lead">${x.wP}</p><div class="dpills" role="group">${x.days.map((d,i)=>`<button data-act="wd" data-i="${i}" class="${i==cur?'on':''}${S.w[i]?' f':''}" aria-label="${d}" aria-pressed="${i==cur}">${d[0]}</button>`).join('')}</div><div class="wkg">${x.days.map((d,i)=>`<label class="wd${i==cur?' act':''}" style="--c:${COL[i%7]}"><header><b>${d}</b><span>${ab[i]}</span></header><textarea data-k="w.${i}" placeholder="${x.dayPh}" aria-label="${d}">${esc(S.w[i])}</textarea></label>`).join('')}<label class="wd note"><header><b>${x.wNote}</b></header><textarea data-k="wn" placeholder="${x.wNoteP}" aria-label="${x.wNote}">${esc(S.wn||'')}</textarea></label></div>`},
@@ -644,13 +666,13 @@ $('#acct').innerHTML=S.avatar?`<button class="acc hasav ${C.st}" data-act="acc" 
 $('#langs').innerHTML=`<button class="gear" data-act="set" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>${x.set}</button>`;
 $('#set').innerHTML=editPin?pinPanel(x):accOpen?accPanel(x):setOpen?`<div class="ov" data-act="close"><div class="sp" role="dialog" aria-modal="true" aria-label="${x.set}"><header><h2>${x.set}</h2><button class="btn ghost" data-act="close">${x.close}</button></header>
 <h3>${x.lng}</h3><div class="lg">${[['fr','Français'],['en','English'],['es','Español']].map(([l,n])=>`<button data-act="lang" data-v="${l}" class="${S.lang==l?'on':''}" aria-pressed="${S.lang==l}">${n}</button>`).join('')}</div>
-<h3>${x.thm}</h3><div class="thg">${Object.keys(TH).map((k,i)=>{const c=TH[k];return `<button class="th${(S.theme||'cherry')==k?' on':''}" data-act="theme" data-v="${k}" aria-pressed="${(S.theme||'cherry')==k}"><i style="--d:${c[0]};--c:${c[1]};--pp:${c[2]};--a:${c[3]};--bl:${c[4]}"><b></b><u></u></i>${x.thn[i]}</button>`}).join('')}${(()=>{const c=custPal(S.cust||'#c2185b');return `<label class="th cth${S.theme=='custom'?' on':''}"><i style="--d:${c.desk};--c:${c.cherry};--pp:${c.paper};--a:${c.rose};--bl:${c.blush}"><b></b><u></u></i>${x.myCol}<input type="color" id="custc" value="${esc(S.cust||'#c2185b')}" aria-label="${x.myCol}"></label>`})()}</div>
+<h3>${x.thm}</h3>${(()=>{const k=S.theme=='custom'?'custom':(TH[S.theme]?S.theme:'cherry'),ci=k=='custom'?custPal(S.cust||'#c2185b'):null,c=ci?[ci.desk,ci.cherry,ci.paper,ci.rose,ci.blush]:TH[k],nm=k=='custom'?x.myCol:x.thn[Object.keys(TH).indexOf(k)];return `<details class="cpick thpick"${thOpen?' open':''}><summary><i class="thmini" style="--d:${c[0]};--c:${c[1]};--pp:${c[2]};--a:${c[3]};--bl:${c[4]}"><b></b><u></u></i><span>${nm}</span><b class="chev" aria-hidden="true"></b></summary><div class="cpop"><div class="thg">${Object.keys(TH).map((k,i)=>{const c=TH[k];return `<button class="th${(S.theme||'cherry')==k?' on':''}" data-act="theme" data-v="${k}" aria-pressed="${(S.theme||'cherry')==k}"><i style="--d:${c[0]};--c:${c[1]};--pp:${c[2]};--a:${c[3]};--bl:${c[4]}"><b></b><u></u></i>${x.thn[i]}</button>`}).join('')}${(()=>{const c=custPal(S.cust||'#c2185b');return `<label class="th cth${S.theme=='custom'?' on':''}"><i style="--d:${c.desk};--c:${c.cherry};--pp:${c.paper};--a:${c.rose};--bl:${c.blush}"><b></b><u></u></i>${x.myCol}<input type="color" id="custc" value="${esc(S.cust||'#c2185b')}" aria-label="${x.myCol}"></label>`})()}</div></div></details>`})()}
 ${(S.arch||[]).length?`<h3>${x.archH}</h3><ul class="archl">${S.arch.map((a,i)=>`<li><b>${esc(a.y)}</b><button class="btn ghost" data-act="archcp" data-i="${i}">${x.archCp}</button></li>`).join('')}</ul>`:''}<h3>${x.fnt}</h3><div class="fng">${['elegant','modern','type','hand'].map((k,i)=>`<button class="fo${(S.font||'elegant')==k?' on':''}" data-act="font" data-v="${k}" data-font="${k}" aria-pressed="${(S.font||'elegant')==k}"><span>${x.fns}</span><small>${x.fnn[i]}</small></button>`).join('')}</div></div></div>`:'';
 setTimeout(()=>{const cu=tabs.querySelector('[aria-current]');if(cu&&tabs.scrollWidth>tabs.clientWidth)tabs.scrollLeft=cu.offsetLeft-tabs.clientWidth/2+cu.offsetWidth/2},0);
 tabs.innerHTML=x.tabs.map((n,k)=>`<button data-act="tab" data-i="${k}" style="--c:${COL[k]}"${k==i?' aria-current="page"':''}>${n}</button>`).join('');
 page.innerHTML=P[i](x)+`<div class="pn">${i>0?`<button class="btn ghost" data-act="tab" data-i="${i-1}">← ${x.tabs[i-1]}</button>`:'<span></span>'}${i<P.length-1?`<button class="btn" data-act="tab" data-i="${i+1}">${x.tabs[i+1]} →</button>`:''}</div>`;
 $('#foot').textContent=C.st=='on'?x.accOnP:x.foot;
-if(i==3)radar();if(i==6||i==0)prog();if(i==8)sig();if(accOpen)acName();
+if(i==3)radar();if(i==6||i==0)prog();if(i==8)sig();if(accOpen)acName();fitSoon();
 if(turn){page.classList.remove('turn');void page.offsetWidth;page.classList.add('turn')}}
 
 function setPath(k,v){const p=k.split('.');let o=S;for(let j=0;j<p.length-1;j++)o=o[p[j]];o[p[p.length-1]]=v}
@@ -658,7 +680,7 @@ function add(inp){if(!inp)return;const g=inp.dataset.add,i=+inp.dataset.i,v=inp.
 function addPhoto(b,f){const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const m=420,k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);S.pins.push(mk(b,'i',c.toDataURL('image/jpeg',.72)));save();render()};im.src=fr.result};fr.readAsDataURL(f)}
 const board=()=>S.boards.some(b=>b.id===S.vf)?S.vf:(S.boards[0]||{id:0}).id;
 let addMode='';
-function vadd(k,v){v=(v||'').trim();if(!v)return;const np=mk(board(),k,v);if(k=='n')np.c=S.nc||0;S.pins.push(np);save();render();if(k=='n'){const n=$('#vt');if(n)n.focus()}toast(t().added)}
+function vadd(k,v){v=(v||'').trim();if(!v)return;const np=mk(board(),k,v);if(k=='n')np.c=S.nc||0;if(k=='s'&&S.scc!=null){np.c=S.scc;np.sc=1}S.pins.push(np);save();render();if(k=='n'){const n=$('#vt');if(n)n.focus()}toast(t().added)}
 let drag=null,zt=10;
 page.addEventListener('pointerdown',e=>{const it=e.target.closest('.ci');if(!it||e.target.closest('.x'))return;const r=$('#col').getBoundingClientRect(),ir=it.getBoundingClientRect();drag={it,r,dx:e.clientX-ir.left,dy:e.clientY-ir.top};try{it.setPointerCapture(e.pointerId)}catch(_){}it.classList.add('drag');it.style.zIndex=++zt;e.preventDefault()});
 page.addEventListener('pointermove',e=>{if(!drag)return;const{it,r,dx,dy}=drag,x=Math.max(0,Math.min(r.width-it.offsetWidth,e.clientX-r.left-dx)),y=Math.max(0,e.clientY-r.top-dy);it.style.left=(x/r.width*100).toFixed(1)+'%';it.style.top=Math.round(y)+'px'});
@@ -669,7 +691,7 @@ page.addEventListener('pointerdown',e=>{const it=e.target.closest('.stile');if(!
 page.addEventListener('pointermove',e=>{if(!sd)return;sd.moved=true;const it=sd.it;it.style.transform='none';const over=document.elementsFromPoint(e.clientX,e.clientY).find(n=>n.classList&&n.classList.contains('stile')&&n!==it);if(over){const r=over.getBoundingClientRect(),after=e.clientX>r.left+r.width/2||e.clientY>r.bottom;after?over.after(it):over.before(it)}const r2=it.getBoundingClientRect();it.style.transform=`translate(${e.clientX-sd.dx-r2.left}px,${e.clientY-sd.dy-r2.top}px)`;if(e.clientY>innerHeight-70)scrollBy(0,12);else if(e.clientY<70)scrollBy(0,-12)});
 const sdrop=()=>{if(!sd)return;const it=sd.it,m=sd.moved;sd=null;it.classList.remove('drag');it.style.transform='';if(m){reorder([...$('#sortg').children].map(n=>n.dataset.id));render()}};
 page.addEventListener('pointerup',sdrop);page.addEventListener('pointercancel',sdrop);
-let rzN;window.addEventListener('resize',()=>{clearTimeout(rzN);rzN=setTimeout(()=>{if(S.tab===5&&S.vm!='col'&&!sortMode&&lastN){const o=lastN;if(colsN()!==o)render()}},200)});page.addEventListener('pointercancel',drop);
+let rzN;window.addEventListener('resize',()=>{clearTimeout(rzN);rzN=setTimeout(()=>{if(S.tab===5&&curVm()!='col'&&!sortMode&&lastN){const o=lastN;if(colsN()!==o)render()}},200)});page.addEventListener('pointercancel',drop);
 function planText(){const x=t(),L=[x.plan.replace('{y}',Y()),'',`${x.name}: ${S.name}`,`${x.era}: ${S.era}`,`${x.word}: ${S.word}`,'',x.auditH,...x.areas.map((a,i)=>`- ${a}: ${S.audit[i]}/10`),`${x.top3}: ${low3(x).join(', ')}`,'',x.qH,...S.q.map((q,i)=>`- Q${i+1} (${x.qs[i][0]}) ${q.f||x.qs[i][1]}: ${q.p.filter(Boolean).join(' · ')}`),'',x.vH,...S.boards.map(bd=>`- ${bName(bd,x)}: ${S.pins.filter(p=>p.b===bd.id&&p.k!='i').map(p=>p.v).join(' · ')}`),'',x.sH,...x.ss.map((n,i)=>`- ${n}: ${S.s[i].join(' · ')}`),'',x.wH,...x.days.map((d,i)=>`- ${d}: ${S.w[i]}`),`- ${x.wNote}: ${S.wn||''}`,'',`${x.herH}: ${herName(x)}`,S.her.one||'',...x.herT.map(([k,l])=>S.her.t[k]?`- ${l}: ${S.her.t[k]}`:'').filter(Boolean)];return L.join('\n')}
 function copy(){const txt=planText(),x=t();const fail=()=>{const ta=$('#pt');ta.hidden=false;ta.value=txt;ta.focus();ta.select();toast(x.copyFail)};
 try{navigator.clipboard.writeText(txt).then(()=>toast(x.copied),fail)}catch(e){fail()}}
@@ -681,7 +703,7 @@ document.addEventListener('submit',e=>{if(e.target.id=='authf'){e.preventDefault
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;if(b.classList.contains('ov')&&e.target!==b)return;const a=b.dataset.act,i=+b.dataset.i,j=+b.dataset.j;
 if(a=='tab'){S.tab=i;save();render(true);const bd=$('.binder');if(bd.getBoundingClientRect().top<0)bd.scrollIntoView({behavior:'smooth'})}
 else if(a=='lang'){S.lang=b.dataset.v;save();render()}
-else if(a=='set'){setOpen=true;render();const f=$('.sp .on');if(f)f.focus()}
+else if(a=='set'){thOpen=false;setOpen=true;render();const f=$('.sp .on');if(f)f.focus()}
 else if(a=='wwsd'){S.tab=2;save();render(true);setTimeout(()=>{const w=$('#wwsd');if(w)w.scrollIntoView({behavior:'smooth'});const i=$('#hsit');if(i)i.focus({preventScroll:true})},300)}
 else if(a=='hchoose'){const sv=($('#hsit')||{}).value||'',av=($('#hact')||{}).value||'';if(!av.trim()){const q=$('#hact');if(q)q.focus();return}S.her.log.push({d:today(),s:sv.trim(),a:av.trim()});if(S.her.log.length>200)S.her.log.shift();save();render();confetti();toast(fill(t().chosenT,{n:herName(t())}))}
 else if(a=='padd'){const tx=(($('#prt')||{}).value||'').trim();if(!tx){const q=$('#prt');if(q)q.focus();return}S.prom.push({id:Date.now().toString(36),t:tx,days:+(($('#prd')||{}).value||21),start:today(),log:{}});save();render();toast(t().prMade)}
@@ -694,12 +716,13 @@ else if(a=='close'){setOpen=accOpen=false;editPin=null;render()}
 else if(a=='newb'){const id=Math.max(99,...S.boards.map(b=>b.id))+1;S.boards.push({id,n:'',c:S.boards.length%BCOL.length,bg:'dots',cv:''});S.vf=id;custOpen=true;addMode='';save();render(true);const q=$('[data-bn]');if(q){q.value='';q.placeholder=t().newBoard;q.focus()}}
 else if(a=='cust'){custOpen=!custOpen;delArm=false;render()}
 else if(a=='bcol'){const bd=S.boards.find(q=>q.id===S.vf);if(bd){bd.c=i;save();render()}}
-else if(a=='bbg'){const bd=S.boards.find(q=>q.id===S.vf);if(bd){bd.bg=b.dataset.v;if(S.vm!='col'&&S.pins.some(p=>p.b===bd.id))S.vm='col';save();render()}}
+else if(a=='bbg'){const bd=S.boards.find(q=>q.id===S.vf);if(bd){bd.bg=b.dataset.v;if((bd.vm||'pin')!='col'&&S.pins.some(p=>p.b===bd.id))bd.vm='col';save();render()}}
 else if(a=='delb'){if(!delArm){delArm=true;render();return}const id=S.vf;S.boards=S.boards.filter(q=>q.id!==id);S.pins=S.pins.filter(p=>p.b!==id);S.vf=-1;delArm=false;custOpen=false;save();render(true)}
 else if(a=='nc'){S.nc=i;save();render();const n=$('#vt');if(n)n.focus()}
 else if(a=='vstkc'){const v=($('#vs')||{}).value;vadd('s',v)}
 else if(a=='pedit'){editPin=b.dataset.id;render()}
-else if(a=='pc'){const p=S.pins.find(q=>q.id===editPin);if(p){p.c=i;save();render()}}
+else if(a=='pc'){const p=S.pins.find(q=>q.id===editPin);if(p){if(p.k=='s'){if(i<0)p.sc=0;else{p.sc=1;p.c=i}}else p.c=i;save();render()}}
+else if(a=='scc'){S.scc=i<0?null:i;save();render()}
 else if(a=='ps'){const p=S.pins.find(q=>q.id===editPin);if(p){p.st=b.dataset.v;save();render()}}
 else if(a=='pcover'){const p=S.pins.find(q=>q.id===editPin),bd=p&&S.boards.find(q=>q.id===p.b);if(bd){bd.cv=p.id;save();render();toast(t().pcoverOn)}}
 else if(a=='avdel'){S.avatar='';save();render();if(typeof acName=='function')acName()}
@@ -713,7 +736,7 @@ else if(a=='goin'){C.view='form';C.mode='in';C.msg='';render();const q=$('#acpw'
 else if(a=='chgmail'){C.view='form';C.mode='up';C.msg='';render();const q=$('#acem');if(q){q.focus();q.select()}}
 else if(a=='logout'){C.view='form';C.mode='in';C.msg='';C.sb.auth.signOut()}
 else if(a=='font'){S.font=b.dataset.v;save();render();const f=$('.fo.on');if(f)f.focus()}
-else if(a=='theme'){S.theme=b.dataset.v;save();render();const f=$('.th.on');if(f)f.focus()}
+else if(a=='theme'){thOpen=true;S.theme=b.dataset.v;save();render();const f=$('.th.on');if(f)f.focus()}
 else if(a=='word'){S.word=b.dataset.v;save();render()}
 else if(a=='spin')spin(b);
 else if(a=='add')add(b.previousElementSibling);
@@ -725,7 +748,7 @@ else if(a=='sortm'){sortMode=!sortMode;render()}
 else if(a=='pmv'){const el=b.closest('.stile'),sib=+b.dataset.v<0?el.previousElementSibling:el.nextElementSibling;if(sib){+b.dataset.v<0?sib.before(el):sib.after(el);reorder([...$('#sortg').children].map(n=>n.dataset.id));render();const q=$(`.stile[data-id="${CSS.escape(b.dataset.id)}"] [data-v="${b.dataset.v}"]`);if(q&&!q.disabled)q.focus()}}
 else if(a=='vf'){sortMode=false;S.vf=b.dataset.v=='all'?'all':i;addMode='';custOpen=false;delArm=false;save();render(true)}
 else if(a=='am'){addMode=addMode==b.dataset.v?'':b.dataset.v;render();const n=$('#vt');if(n)n.focus()}
-else if(a=='vm'){S.vm=b.dataset.v;save();render()}
+else if(a=='vm'){const bd=S.boards.find(q=>q.id===S.vf);if(bd)bd.vm=b.dataset.v;else S.vm=b.dataset.v;sortMode=false;save();render()}
 else if(a=='vadd')vadd('n',($('#vt')||{}).value);
 else if(a=='vstk')vadd('s',b.dataset.v);
 else if(a=='clear'){S.sig='';save();render()}
@@ -735,7 +758,7 @@ if(el.id=='custc'){S.cust=el.value;S.theme='custom';applyCustom();document.docum
 if(el.dataset.bcc!=null){const bd=S.boards.find(q=>q.id===+el.dataset.bcc);if(bd){bd.c='x';bd.cc=el.value;save();const l=el.closest('.swb');if(l)l.style.setProperty('--s',el.value)}return}
 if(el.dataset.gr!=null){const k=today();S.grat=S.grat||{};const a=S.grat[k]||(S.grat[k]=['','','']);a[+el.dataset.gr]=el.value;if(!a.some(v=>v.trim()))delete S.grat[k];save();const gn=$('#grn');if(gn)gn.textContent=fill(t().grN,{n:Object.keys(S.grat).filter(d=>(S.grat[d]||[]).some(v=>(v||'').trim())).length});return}
 if(el.dataset.bn!=null){const bd=S.boards.find(q=>q.id===+el.dataset.bn);if(bd){bd.n=el.value;save()}return}
-if(el.dataset.pe!=null){const p=S.pins.find(q=>q.id===el.dataset.pe);if(p){p.v=el.value;save();const pv=$('#pvt');if(pv)pv.textContent=el.value}return}
+if(el.dataset.pe!=null){const p=S.pins.find(q=>q.id===el.dataset.pe);if(p){p.v=el.value;save();const pv=$('#pvt');if(pv){pv.textContent=el.value;fitEl(pv)}}return}
 if(!page.contains(el))return;
 if(el.dataset.k){setPath(el.dataset.k,el.value);save();if(el.dataset.k=='word')page.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c.dataset.v==el.value))}
 else if(el.dataset.r!=null){S.audit[+el.dataset.r]=+el.value;$('#o'+el.dataset.r).textContent=el.value;radar();save()}});
